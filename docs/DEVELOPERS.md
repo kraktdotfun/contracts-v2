@@ -1,7 +1,6 @@
-# Krakt v2 for developers
+# Krakt V2 for developers
 
-Krakt v2 is a second, complete set of contracts. It runs next to the first version, and coins launched there stay there. Nothing in
-this folder is deployed yet, so there are no addresses.
+Krakt V2 is live on Ink mainnet. Use the [deployment list](../deployments/README.md) to find a contract or the [JSON registry](../deployments/57073.json) to load addresses in your application. Tokens launched on V1 still use their original contracts.
 
 ## The parts
 
@@ -43,7 +42,7 @@ A deployment without `--nfts` omits the NFT types. With that option every launch
 
 | Launch | How |
 | --- | --- |
-| Dual Activation | Choose Equal (default), Rarity or Commitment at launch. Optional ERC-2981 royalties are fixed at 0â€“10% for both editions, off by default. Reveal the art and both weights, then choose backed, permanent or a 98% return. See [Dual Activation](DUAL.md). |
+| Dual Activation | Choose Equal (default), Rarity or Commitment at launch. Optional ERC-2981 royalties are fixed at 0–10% for both editions, off by default. Reveal the art and both weights, then choose backed, permanent or a 98% return. See [Dual Activation](DUAL.md). |
 | Coin + NFT, Hybrid | `Rules.undoAllowed = true` |
 | Krakt 404 | type `404`: wallets also show a sealed card for every full `coinsPerNft` they hold. `keep` turns cards into NFTs |
 | Permanent | `Rules.burnCoins = true` |
