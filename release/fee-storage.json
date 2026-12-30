@@ -1,0 +1,584 @@
+{
+  "KraktFeeConverter": [
+    {
+      "label": "operator",
+      "slot": "0",
+      "offset": 0,
+      "type": {
+        "label": "address",
+        "encoding": "inplace",
+        "numberOfBytes": "20"
+      }
+    },
+    {
+      "label": "paused",
+      "slot": "0",
+      "offset": 20,
+      "type": {
+        "label": "bool",
+        "encoding": "inplace",
+        "numberOfBytes": "1"
+      }
+    },
+    {
+      "label": "_overrides",
+      "slot": "1",
+      "offset": 0,
+      "type": {
+        "label": "mapping(address => struct KraktFeeConverter.Limits)",
+        "encoding": "mapping",
+        "numberOfBytes": "32",
+        "key": {
+          "label": "address",
+          "encoding": "inplace",
+          "numberOfBytes": "20"
+        },
+        "value": {
+          "label": "struct KraktFeeConverter.Limits",
+          "encoding": "inplace",
+          "numberOfBytes": "96",
+          "members": [
+            {
+              "label": "maxIn",
+              "slot": "0",
+              "offset": 0,
+              "type": {
+                "label": "uint128",
+                "encoding": "inplace",
+                "numberOfBytes": "16"
+              }
+            },
+            {
+              "label": "interval",
+              "slot": "0",
+              "offset": 16,
+              "type": {
+                "label": "uint32",
+                "encoding": "inplace",
+                "numberOfBytes": "4"
+              }
+            },
+            {
+              "label": "maxImpactBps",
+              "slot": "0",
+              "offset": 20,
+              "type": {
+                "label": "uint16",
+                "encoding": "inplace",
+                "numberOfBytes": "2"
+              }
+            },
+            {
+              "label": "minPriceX96",
+              "slot": "1",
+              "offset": 0,
+              "type": {
+                "label": "uint160",
+                "encoding": "inplace",
+                "numberOfBytes": "20"
+              }
+            },
+            {
+              "label": "maxPriceX96",
+              "slot": "2",
+              "offset": 0,
+              "type": {
+                "label": "uint160",
+                "encoding": "inplace",
+                "numberOfBytes": "20"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "feeReference",
+      "slot": "2",
+      "offset": 0,
+      "type": {
+        "label": "mapping(address => struct KraktFeeConverter.Reference)",
+        "encoding": "mapping",
+        "numberOfBytes": "32",
+        "key": {
+          "label": "address",
+          "encoding": "inplace",
+          "numberOfBytes": "20"
+        },
+        "value": {
+          "label": "struct KraktFeeConverter.Reference",
+          "encoding": "inplace",
+          "numberOfBytes": "32",
+          "members": [
+            {
+              "label": "price",
+              "slot": "0",
+              "offset": 0,
+              "type": {
+                "label": "uint160",
+                "encoding": "inplace",
+                "numberOfBytes": "20"
+              }
+            },
+            {
+              "label": "updated",
+              "slot": "0",
+              "offset": 20,
+              "type": {
+                "label": "uint48",
+                "encoding": "inplace",
+                "numberOfBytes": "6"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "salePace",
+      "slot": "3",
+      "offset": 0,
+      "type": {
+        "label": "struct KraktFeeConverter.SalePace",
+        "encoding": "inplace",
+        "numberOfBytes": "32",
+        "members": [
+          {
+            "label": "interval",
+            "slot": "0",
+            "offset": 0,
+            "type": {
+              "label": "uint32",
+              "encoding": "inplace",
+              "numberOfBytes": "4"
+            }
+          },
+          {
+            "label": "targetSeconds",
+            "slot": "0",
+            "offset": 4,
+            "type": {
+              "label": "uint32",
+              "encoding": "inplace",
+              "numberOfBytes": "4"
+            }
+          },
+          {
+            "label": "baseUsd",
+            "slot": "0",
+            "offset": 8,
+            "type": {
+              "label": "uint32",
+              "encoding": "inplace",
+              "numberOfBytes": "4"
+            }
+          },
+          {
+            "label": "depthFractionBps",
+            "slot": "0",
+            "offset": 12,
+            "type": {
+              "label": "uint16",
+              "encoding": "inplace",
+              "numberOfBytes": "2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "saleGuard",
+      "slot": "4",
+      "offset": 0,
+      "type": {
+        "label": "struct KraktFeeConverter.SaleGuard",
+        "encoding": "inplace",
+        "numberOfBytes": "32",
+        "members": [
+          {
+            "label": "maxImpactBps",
+            "slot": "0",
+            "offset": 0,
+            "type": {
+              "label": "uint16",
+              "encoding": "inplace",
+              "numberOfBytes": "2"
+            }
+          },
+          {
+            "label": "maxMoveBps",
+            "slot": "0",
+            "offset": 2,
+            "type": {
+              "label": "uint16",
+              "encoding": "inplace",
+              "numberOfBytes": "2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "valuation",
+      "slot": "5",
+      "offset": 0,
+      "type": {
+        "label": "contract PoolDiscoveryValuation",
+        "encoding": "inplace",
+        "numberOfBytes": "20"
+      }
+    },
+    {
+      "label": "ethRate",
+      "slot": "6",
+      "offset": 0,
+      "type": {
+        "label": "struct KraktFeeConverter.EthRate",
+        "encoding": "inplace",
+        "numberOfBytes": "32",
+        "members": [
+          {
+            "label": "weiPerUsd",
+            "slot": "0",
+            "offset": 0,
+            "type": {
+              "label": "uint208",
+              "encoding": "inplace",
+              "numberOfBytes": "26"
+            }
+          },
+          {
+            "label": "updated",
+            "slot": "0",
+            "offset": 26,
+            "type": {
+              "label": "uint48",
+              "encoding": "inplace",
+              "numberOfBytes": "6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "feeReferenceWeiPerUsd",
+      "slot": "7",
+      "offset": 0,
+      "type": {
+        "label": "mapping(address => uint256)",
+        "encoding": "mapping",
+        "numberOfBytes": "32",
+        "key": {
+          "label": "address",
+          "encoding": "inplace",
+          "numberOfBytes": "20"
+        },
+        "value": {
+          "label": "uint256",
+          "encoding": "inplace",
+          "numberOfBytes": "32"
+        }
+      }
+    },
+    {
+      "label": "manual",
+      "slot": "8",
+      "offset": 0,
+      "type": {
+        "label": "mapping(address => bool)",
+        "encoding": "mapping",
+        "numberOfBytes": "32",
+        "key": {
+          "label": "address",
+          "encoding": "inplace",
+          "numberOfBytes": "20"
+        },
+        "value": {
+          "label": "bool",
+          "encoding": "inplace",
+          "numberOfBytes": "1"
+        }
+      }
+    },
+    {
+      "label": "priceRange",
+      "slot": "9",
+      "offset": 0,
+      "type": {
+        "label": "struct KraktFeeConverter.PriceRange",
+        "encoding": "inplace",
+        "numberOfBytes": "32",
+        "members": [
+          {
+            "label": "maxDeviationBps",
+            "slot": "0",
+            "offset": 0,
+            "type": {
+              "label": "uint16",
+              "encoding": "inplace",
+              "numberOfBytes": "2"
+            }
+          },
+          {
+            "label": "marketExtraBps",
+            "slot": "0",
+            "offset": 2,
+            "type": {
+              "label": "uint16",
+              "encoding": "inplace",
+              "numberOfBytes": "2"
+            }
+          },
+          {
+            "label": "kraktExtraBps",
+            "slot": "0",
+            "offset": 4,
+            "type": {
+              "label": "uint16",
+              "encoding": "inplace",
+              "numberOfBytes": "2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "saleStep",
+      "slot": "10",
+      "offset": 0,
+      "type": {
+        "label": "struct KraktFeeConverter.SaleStep",
+        "encoding": "inplace",
+        "numberOfBytes": "32",
+        "members": [
+          {
+            "label": "marketReserveBps",
+            "slot": "0",
+            "offset": 0,
+            "type": {
+              "label": "uint16",
+              "encoding": "inplace",
+              "numberOfBytes": "2"
+            }
+          },
+          {
+            "label": "maxSlippageBps",
+            "slot": "0",
+            "offset": 2,
+            "type": {
+              "label": "uint16",
+              "encoding": "inplace",
+              "numberOfBytes": "2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "ratePace",
+      "slot": "11",
+      "offset": 0,
+      "type": {
+        "label": "struct KraktFeeConverter.RatePace",
+        "encoding": "inplace",
+        "numberOfBytes": "32",
+        "members": [
+          {
+            "label": "ppmPerSecond",
+            "slot": "0",
+            "offset": 0,
+            "type": {
+              "label": "uint32",
+              "encoding": "inplace",
+              "numberOfBytes": "4"
+            }
+          },
+          {
+            "label": "maxStepPpm",
+            "slot": "0",
+            "offset": 4,
+            "type": {
+              "label": "uint32",
+              "encoding": "inplace",
+              "numberOfBytes": "4"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "KraktBurner": [
+    {
+      "label": "_key",
+      "slot": "0",
+      "offset": 0,
+      "type": {
+        "label": "struct PoolKey",
+        "encoding": "inplace",
+        "numberOfBytes": "96",
+        "members": [
+          {
+            "label": "currency0",
+            "slot": "0",
+            "offset": 0,
+            "type": {
+              "label": "Currency",
+              "encoding": "inplace",
+              "numberOfBytes": "20"
+            }
+          },
+          {
+            "label": "currency1",
+            "slot": "1",
+            "offset": 0,
+            "type": {
+              "label": "Currency",
+              "encoding": "inplace",
+              "numberOfBytes": "20"
+            }
+          },
+          {
+            "label": "fee",
+            "slot": "1",
+            "offset": 20,
+            "type": {
+              "label": "uint24",
+              "encoding": "inplace",
+              "numberOfBytes": "3"
+            }
+          },
+          {
+            "label": "tickSpacing",
+            "slot": "1",
+            "offset": 23,
+            "type": {
+              "label": "int24",
+              "encoding": "inplace",
+              "numberOfBytes": "3"
+            }
+          },
+          {
+            "label": "hooks",
+            "slot": "2",
+            "offset": 0,
+            "type": {
+              "label": "contract IHooks",
+              "encoding": "inplace",
+              "numberOfBytes": "20"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "maxIn",
+      "slot": "3",
+      "offset": 0,
+      "type": {
+        "label": "uint128",
+        "encoding": "inplace",
+        "numberOfBytes": "16"
+      }
+    },
+    {
+      "label": "baseUsd",
+      "slot": "3",
+      "offset": 16,
+      "type": {
+        "label": "uint32",
+        "encoding": "inplace",
+        "numberOfBytes": "4"
+      }
+    },
+    {
+      "label": "backlogBps",
+      "slot": "3",
+      "offset": 20,
+      "type": {
+        "label": "uint16",
+        "encoding": "inplace",
+        "numberOfBytes": "2"
+      }
+    },
+    {
+      "label": "interval",
+      "slot": "3",
+      "offset": 22,
+      "type": {
+        "label": "uint32",
+        "encoding": "inplace",
+        "numberOfBytes": "4"
+      }
+    },
+    {
+      "label": "maxInterval",
+      "slot": "3",
+      "offset": 26,
+      "type": {
+        "label": "uint32",
+        "encoding": "inplace",
+        "numberOfBytes": "4"
+      }
+    },
+    {
+      "label": "maxImpactBps",
+      "slot": "3",
+      "offset": 30,
+      "type": {
+        "label": "uint16",
+        "encoding": "inplace",
+        "numberOfBytes": "2"
+      }
+    },
+    {
+      "label": "steppedAt",
+      "slot": "4",
+      "offset": 0,
+      "type": {
+        "label": "uint48",
+        "encoding": "inplace",
+        "numberOfBytes": "6"
+      }
+    },
+    {
+      "label": "nextBuyAt",
+      "slot": "4",
+      "offset": 6,
+      "type": {
+        "label": "uint48",
+        "encoding": "inplace",
+        "numberOfBytes": "6"
+      }
+    },
+    {
+      "label": "paused",
+      "slot": "4",
+      "offset": 12,
+      "type": {
+        "label": "bool",
+        "encoding": "inplace",
+        "numberOfBytes": "1"
+      }
+    },
+    {
+      "label": "buybackMarket",
+      "slot": "5",
+      "offset": 0,
+      "type": {
+        "label": "address",
+        "encoding": "inplace",
+        "numberOfBytes": "20"
+      }
+    },
+    {
+      "label": "buybackAdapter",
+      "slot": "6",
+      "offset": 0,
+      "type": {
+        "label": "address",
+        "encoding": "inplace",
+        "numberOfBytes": "20"
+      }
+    }
+  ]
+}

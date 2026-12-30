@@ -1,0 +1,314 @@
+{
+  "src/fees/FeePrice.sol:FeePrice": {
+    "initBytesBeforeArguments": 85,
+    "runtimeBytes": 57,
+    "creationTemplateSHA256": "1b4f208feb92a310f2eaed0528bacdccabec3d6588b37a2f58839a817b221fef",
+    "runtimeTemplateSHA256": "846bd04f6c39aad2466a9d008706be53f6c1b86739fd26471059ed60548708bc"
+  },
+  "src/fees/InkV1.sol:InkV1": {
+    "initBytesBeforeArguments": 85,
+    "runtimeBytes": 57,
+    "creationTemplateSHA256": "82365f82db724ac1f6d66551a6634da66c103e2cf678889f0e0fd1b0e9861fca",
+    "runtimeTemplateSHA256": "e0495000d673a2430269f595fd497ec2df0e35640f40275e80b0245e78a02240"
+  },
+  "src/nft/Krakt404Cards.sol:Krakt404Cards": {
+    "initBytesBeforeArguments": 4415,
+    "runtimeBytes": 4100,
+    "creationTemplateSHA256": "a72c2a3aa4544fb3ba566a8d9aad9313953d4c8a54075b27868da20c8230c7a5",
+    "runtimeTemplateSHA256": "60ab54f4ee91c9475d66d4685e3b090c7dcf0ecd395d1a844cee192bd2c2d40f"
+  },
+  "src/tokens/Krakt404Deployer.sol:Krakt404Deployer": {
+    "initBytesBeforeArguments": 20949,
+    "runtimeBytes": 1837,
+    "creationTemplateSHA256": "43586314e5bd9518a64869992c44c57830fb08484a57c81c23f67727274dad94",
+    "runtimeTemplateSHA256": "5424226795a4dd4a81d0c0e7d7593d0772e74d68434a3b4fe94e891601962186"
+  },
+  "src/nft/Krakt404Nft.sol:Krakt404Nft": {
+    "initBytesBeforeArguments": 24070,
+    "runtimeBytes": 11554,
+    "creationTemplateSHA256": "be80655581f531c83087f483cf31acad4c51f88c869c4b65a18ab4a320f0f458",
+    "runtimeTemplateSHA256": "4887a2ac7c37d8193d340901f77d83ecd4f4dcb0057b6a09215beda25dd205b9"
+  },
+  "src/tokens/Krakt404Token.sol:Krakt404Token": {
+    "initBytesBeforeArguments": 14222,
+    "runtimeBytes": 13572,
+    "creationTemplateSHA256": "cbfbd5c276a4f5d220129745165cf5a17887cabc74a65466e74bc68dbf032770",
+    "runtimeTemplateSHA256": "068fc0126088c949946c019aa34d26e7c3ac22f613496a70edc3fffa94ce7d1f"
+  },
+  "src/project/KraktAutoLiquidity.sol:KraktAutoLiquidity": {
+    "initBytesBeforeArguments": 8827,
+    "runtimeBytes": 8415,
+    "creationTemplateSHA256": "04c56c24fb4f3e675c5831f97ac4cd5cbe02f26b9cdf5a6b4e16e84c861a77a2",
+    "runtimeTemplateSHA256": "11d0d639a2b817912866a4f18921af98d2a6728bedeec443fd9bd802076d8a3a"
+  },
+  "src/fees/KraktBurner.sol:KraktBurner": {
+    "initBytesBeforeArguments": 13988,
+    "runtimeBytes": 11695,
+    "creationTemplateSHA256": "da7209c60d6dd9c2a0c87bc38deb8ff9f2cac39f4a767703ef625ddbefe10560",
+    "runtimeTemplateSHA256": "820ce48f749f09dd0c134dd2ed148a6fe3beedfd2ac539e3f697c0285eb78570"
+  },
+  "src/project/KraktBuyback.sol:KraktBuyback": {
+    "initBytesBeforeArguments": 5380,
+    "runtimeBytes": 5003,
+    "creationTemplateSHA256": "cd1bc11e9fff68da1b62b7d240202c470c85a8ae31f36f5a9d72c31b6af021d6",
+    "runtimeTemplateSHA256": "9d43b24b9f5a7bc9e3a484b1766f9abcd4c42537caaa1f80dc6ca160d4e9d489"
+  },
+  "src/nft/KraktCoinNft.sol:KraktCoinNft": {
+    "initBytesBeforeArguments": 23734,
+    "runtimeBytes": 11218,
+    "creationTemplateSHA256": "231a0e825c7381721de70fdec6d2292d9db858fe4fc6116e412293b34100d858",
+    "runtimeTemplateSHA256": "c9c29fabd421f2e7c071ddc51e2fe2449d93f41071271ed38056bc7ba27fcaaf"
+  },
+  "src/nft/KraktCollection.sol:KraktCollection": {
+    "initBytesBeforeArguments": 12221,
+    "runtimeBytes": 12008,
+    "creationTemplateSHA256": "ff4cac10d7bf53424f07069543ff550fab000499b36f3f60107401081ec44d82",
+    "runtimeTemplateSHA256": "69ae571eaecabeafd5ca57c764c25d7d35615ea3df7cc54c43a905c1a1f6ce4e"
+  },
+  "src/community/KraktCommunityRewards.sol:KraktCommunityRewards": {
+    "initBytesBeforeArguments": 22003,
+    "runtimeBytes": 21048,
+    "creationTemplateSHA256": "3555dbecb252ab7757b11f46d68e65abaf859ca6d1d7a2c3bc02daf3b3517b2c",
+    "runtimeTemplateSHA256": "657fa79c5f2f5ad7ca2c415efb6fa8294008d26301d56494fe2dbb2dd596df1c"
+  },
+  "src/nft/KraktDrop.sol:KraktDrop": {
+    "initBytesBeforeArguments": 11163,
+    "runtimeBytes": 10906,
+    "creationTemplateSHA256": "add1f70de94bf2fe0b60497268c4f37836efaf5332da09fc0bb9f228e73da19e",
+    "runtimeTemplateSHA256": "bfa88838e73ff2793b8d1309e3fa5038abda98b243f42158a00a9e447eb50849"
+  },
+  "src/nft/KraktDropFactory.sol:KraktDropFactory": {
+    "initBytesBeforeArguments": 26785,
+    "runtimeBytes": 2854,
+    "creationTemplateSHA256": "75539f82038bb1c0cbe12831f19f6043f834e2129d99d612bfa43afb192368b2",
+    "runtimeTemplateSHA256": "cf3bec4fc7ad2da6a7eb7774ea532c7ec52ed36ed15f953e7b02247e35bb5ff1"
+  },
+  "src/nft/KraktDualEdition.sol:KraktDualEdition": {
+    "initBytesBeforeArguments": 6382,
+    "runtimeBytes": 6169,
+    "creationTemplateSHA256": "84629d2b87da006abf3195dd2ac3e54a2a69c97d45e8d5660a4d95fcd81d32ed",
+    "runtimeTemplateSHA256": "c32363c99844b864a8b300b2a1999ff50c8fa0db408b3991de976c1b832d4bc1"
+  },
+  "src/nft/KraktDualNft.sol:KraktDualNft": {
+    "initBytesBeforeArguments": 26100,
+    "runtimeBytes": 19416,
+    "creationTemplateSHA256": "c929921e721a981487fa58db49f62ce9afe2f2d41c2e71a8da813d6169e7ba9c",
+    "runtimeTemplateSHA256": "1fff85f7dded5f0e621c46905b09e37306cdb363f9a429cc7a792ed5bafa90b8"
+  },
+  "src/nft/KraktDualProjectModule.sol:KraktDualProjectModule": {
+    "initBytesBeforeArguments": 25584,
+    "runtimeBytes": 24407,
+    "creationTemplateSHA256": "4e17d45bd43e920ee5a109bac7edc2558926c3a6430c576009ad0a8ac2625b85",
+    "runtimeTemplateSHA256": "b5e016b49fa355c888b00b23f706831e6d518977399b0b7d18a1d32211f4a911"
+  },
+  "src/core/KraktFactory.sol:KraktFactory": {
+    "initBytesBeforeArguments": 9012,
+    "runtimeBytes": 8782,
+    "creationTemplateSHA256": "a700fa1cc8afb8ae52050cf660dae9f616d1f645e7ba141549b757ec357b259e",
+    "runtimeTemplateSHA256": "52f78939e2b1deb2248ee2a19a6de2b7fa1dc010f4ca7d6d2f2d4148f13c5a92"
+  },
+  "src/fees/KraktFeeConverter.sol:KraktFeeConverter": {
+    "initBytesBeforeArguments": 25370,
+    "runtimeBytes": 23226,
+    "creationTemplateSHA256": "b048ca230d51444cf14c53d10d1bb54f4684aa7d5e9c23d760ece9efe741c7a2",
+    "runtimeTemplateSHA256": "4446af710f722eb7af6682d1bb48e9317c8006dde1c824b94cbce1a15aba30d0"
+  },
+  "src/fees/KraktFeeProxy.sol:KraktFeeProxy": {
+    "initBytesBeforeArguments": 2180,
+    "runtimeBytes": 1292,
+    "creationTemplateSHA256": "c88f7b288693bd7cbb25d37b58ec7c2a780121b5d335bc10410411efab328f7c",
+    "runtimeTemplateSHA256": "e2ad5c11338c95ce06346d31cef0e6401164c0fca45bc68467efaa1554a8adee"
+  },
+  "src/fees/KraktFeeVault.sol:KraktFeeVault": {
+    "initBytesBeforeArguments": 25428,
+    "runtimeBytes": 24428,
+    "creationTemplateSHA256": "7011cd011aae5acd2def2dd21ff989dbee9b8654164a9582d6831a07d94f5126",
+    "runtimeTemplateSHA256": "b620598f035a92c2764ced7ba76e3b7046a4ecb9ca02f99b1330fe11f35fe637"
+  },
+  "src/market/KraktHook.sol:KraktHook": {
+    "initBytesBeforeArguments": 15047,
+    "runtimeBytes": 13964,
+    "creationTemplateSHA256": "77e8ab44f8fdc91b18b7ee0c044df5d82cedc5f48e3697cbad660309d56ad3a6",
+    "runtimeTemplateSHA256": "1227f8b6aea2fc2867a305423527faefda378b85ba0b1a125a1984a60e352052"
+  },
+  "src/lens/KraktLens.sol:KraktLens": {
+    "initBytesBeforeArguments": 8553,
+    "runtimeBytes": 8298,
+    "creationTemplateSHA256": "fe26320076fcc73d0e68dec7e14d3b70e8eb778c508722845431a08c749b07db",
+    "runtimeTemplateSHA256": "aa03471550457a97bdb1be6f7877bf7813b269bad19853fada0406a6c4896d0b"
+  },
+  "src/market/KraktLiquidity.sol:KraktLiquidity": {
+    "initBytesBeforeArguments": 7977,
+    "runtimeBytes": 7610,
+    "creationTemplateSHA256": "ca4592d90dcdc4b7194e88a10ac8452067ba711b47c717f8209b8c5c43abd142",
+    "runtimeTemplateSHA256": "86f9b6365b1ba03767760deef526592f170c2763798b3172a0655ca94e3cde7f"
+  },
+  "src/market/KraktLock.sol:KraktLock": {
+    "initBytesBeforeArguments": 6093,
+    "runtimeBytes": 2017,
+    "creationTemplateSHA256": "8b3afa73b3c318d6e38edbeda092128aab9c8bdbd10b6bb4418c533e324d80c5",
+    "runtimeTemplateSHA256": "58c0ba9ba94f595af46a36ea7db4a292ad0ff36baf1069aae03631eb8008b75c"
+  },
+  "src/market/KraktLock.sol:KraktLockBox": {
+    "initBytesBeforeArguments": 3807,
+    "runtimeBytes": 3733,
+    "creationTemplateSHA256": "a3d41be5f8661ee17a088c95f8c01f1ab0bf4cd89c52ff14f5d239b6b442a35f",
+    "runtimeTemplateSHA256": "ab210ee40be4ca4a44572c5f7afab01cd40e1522cc37fdb56a3609609c26df46"
+  },
+  "src/core/KraktMarket.sol:KraktMarket": {
+    "initBytesBeforeArguments": 6720,
+    "runtimeBytes": 6331,
+    "creationTemplateSHA256": "2155581cf0d64c4101711ce9a9f584472a7bfbc293a0e70c1a94267ddf627006",
+    "runtimeTemplateSHA256": "054745d5850e9a45a5b3cb1de3c1564fe1c42d6a126c2ad00b1e684a5896d7bb"
+  },
+  "src/nft/KraktNftMarket.sol:KraktNftEscrow": {
+    "initBytesBeforeArguments": 638,
+    "runtimeBytes": 594,
+    "creationTemplateSHA256": "63c0822e2fae71c1c01853d10355ea5146adda1544514e709825430f0e177cc3",
+    "runtimeTemplateSHA256": "aeaf4d5a2cd4c337330bb94824c71832cfea3cc320e0039d4c45be5a09ea6590"
+  },
+  "src/nft/KraktNftMarket.sol:KraktNftMarket": {
+    "initBytesBeforeArguments": 11342,
+    "runtimeBytes": 10189,
+    "creationTemplateSHA256": "c55f74956b931fc42fbf4b0eb6006912901e3e9725060b7711393451b1245427",
+    "runtimeTemplateSHA256": "5ae76edb55f6950272ec9953388115adb1d4a15c2f3cca18e080b28f0c240d46"
+  },
+  "src/market/KraktOrders.sol:KraktOrders": {
+    "initBytesBeforeArguments": 6945,
+    "runtimeBytes": 6621,
+    "creationTemplateSHA256": "5122f1b9a2027e9714344cc546b8e4c87de56855bfa2791d78f451c02bc961f3",
+    "runtimeTemplateSHA256": "fcbd3cdb9942e0046225f5ee9dc8681769d6d545b3e7e8546300a52bc81222cf"
+  },
+  "src/lens/KraktProfileLens.sol:KraktProfileLens": {
+    "initBytesBeforeArguments": 7807,
+    "runtimeBytes": 7574,
+    "creationTemplateSHA256": "826795fccf07d1948dce87f05c257ee3efc5fcb065194a5f88890a69d0c2d492",
+    "runtimeTemplateSHA256": "37405162b81f60a6c73344850e05aed2530b9e344a177b49f4a9f6fab8d29443"
+  },
+  "src/project/KraktProjectModule.sol:KraktProjectModule": {
+    "initBytesBeforeArguments": 25580,
+    "runtimeBytes": 24373,
+    "creationTemplateSHA256": "f527483394e93dc5c2d4ec514f5ac3349c33cdd5d9f243dd95a9ab4e3bb488d5",
+    "runtimeTemplateSHA256": "1b2611fbef6459c3ded097313b2dfdb186a1959208e8b56eb9e30b47f7650163"
+  },
+  "src/lens/KraktQuoter.sol:KraktQuoter": {
+    "initBytesBeforeArguments": 12434,
+    "runtimeBytes": 12124,
+    "creationTemplateSHA256": "69e0da00a74fdbca0dfffca30eaac2ec2c15f3c5827d2d5e5fe0d890ee4e1ac1",
+    "runtimeTemplateSHA256": "427ce66b79a02c16b26f93e71b5f578d76531261dc9ea052fc9c7ef751925a10"
+  },
+  "src/fees/KraktReferrals.sol:KraktReferrals": {
+    "initBytesBeforeArguments": 1901,
+    "runtimeBytes": 1683,
+    "creationTemplateSHA256": "bf707a179259f9a08e08f1543d1e6c95d91fea530fcad17c3fcb627ba58ba1e2",
+    "runtimeTemplateSHA256": "1bf520440736b39403614d846ccb11fc5ed7e3ed992f5d45cf1afb9443a9976e"
+  },
+  "src/core/KraktRegistry.sol:KraktRegistry": {
+    "initBytesBeforeArguments": 3514,
+    "runtimeBytes": 3296,
+    "creationTemplateSHA256": "3801be4374445b1084f81c58d87135ab5a894683bc6b724ebef7fda168f85d18",
+    "runtimeTemplateSHA256": "02b099e92bf5710f1270b5d63a860c6cd5cbbbd2accffc141413997b96faa4ee"
+  },
+  "src/modules/KraktRewards.sol:KraktRewards": {
+    "initBytesBeforeArguments": 21577,
+    "runtimeBytes": 20682,
+    "creationTemplateSHA256": "51ca33ae6ad4ef33d99effe4bf52f70a1b35177ca27c426b03b06dde67447c21",
+    "runtimeTemplateSHA256": "b36ebc500c4cc6edfcc2219ec4f9190aabc38039b1ea8a2cf67eacc292799dd3"
+  },
+  "src/market/KraktRouter.sol:KraktRouter": {
+    "initBytesBeforeArguments": 18560,
+    "runtimeBytes": 17439,
+    "creationTemplateSHA256": "7cee19e55e9602d25ce909b324a94e0c71e722bfd6386c5935445b56d9775041",
+    "runtimeTemplateSHA256": "bed6d342e590da6570775d0e2c44229f179a95d96dc44b0bcd25e024c13ead9a"
+  },
+  "src/market/KraktSwap.sol:KraktSwap": {
+    "initBytesBeforeArguments": 25044,
+    "runtimeBytes": 24270,
+    "creationTemplateSHA256": "39f691f24bd5cdc8801cbe3fbdc28009c782d3fdf646a998eaf3b312c62a9624",
+    "runtimeTemplateSHA256": "2db4945aac9a52e35e7cd34ebc31349b83182cca3afd0bdda76f6d50cdb39054"
+  },
+  "src/lens/KraktSwapQuoter.sol:KraktSwapQuoter": {
+    "initBytesBeforeArguments": 5805,
+    "runtimeBytes": 5650,
+    "creationTemplateSHA256": "3b1e982d40d4d97652741f5031b2e87fc10f5658509f3dc967dd7647ddc97311",
+    "runtimeTemplateSHA256": "4f1f524d624188ab03f4a8828983c678788fe3d0114a275969ce64cbdc0481ee"
+  },
+  "src/community/KraktTakeover.sol:KraktTakeover": {
+    "initBytesBeforeArguments": 10495,
+    "runtimeBytes": 9873,
+    "creationTemplateSHA256": "275ca3ff0f5b6295362ce8f8a9041eb8fe22806108e8f21d0e836cd54a21dd13",
+    "runtimeTemplateSHA256": "294e4f0fde7bac1bb085df40c4e024ea1e784ae0ca9094ae07b9155f121cc66f"
+  },
+  "src/tokens/KraktToken.sol:KraktToken": {
+    "initBytesBeforeArguments": 14791,
+    "runtimeBytes": 14183,
+    "creationTemplateSHA256": "642f4d39c3178d4a5df3fc4741e9b0e6ac046413b0dfe3ba066a188f8f29353b",
+    "runtimeTemplateSHA256": "db99ab973a02286e0450d3e5159de8503c05de44b114fad23fcbb6d59f1b36d6"
+  },
+  "src/launch/LaunchCurve.sol:LaunchCurve": {
+    "initBytesBeforeArguments": 2228,
+    "runtimeBytes": 2033,
+    "creationTemplateSHA256": "8dac7f9c821c29eb59b21fd8b99af70836928d1f4cbb91b0d0a90deac4e05e9c",
+    "runtimeTemplateSHA256": "8b5d6915410c7af96b0adaa3268bd93d5974818c2e149d5c93006a1f5ffe480b"
+  },
+  "src/launch/LaunchMath.sol:LaunchMath": {
+    "initBytesBeforeArguments": 85,
+    "runtimeBytes": 57,
+    "creationTemplateSHA256": "a3f9d745c2a1d174b5e716622974ab55ea273189bd7f5c273b06e5b04227eeed",
+    "runtimeTemplateSHA256": "eecb7d018358599055babeafc828baf708f975f9957252e79dbd30e4e38c725d"
+  },
+  "src/launch/PoolDiscoveryValuation.sol:PoolDiscoveryValuation": {
+    "initBytesBeforeArguments": 17862,
+    "runtimeBytes": 17207,
+    "creationTemplateSHA256": "9c1e9387e542b9182e421297b257f3c506a3416fea207df675cea8a49f6d1f6e",
+    "runtimeTemplateSHA256": "a93afd430f2b5b9cccefd27457984317dc044f3d5fc4ee34d6c94c9b374f4a9f"
+  },
+  "src/libraries/PriceReference.sol:PriceReference": {
+    "initBytesBeforeArguments": 85,
+    "runtimeBytes": 57,
+    "creationTemplateSHA256": "18499cad139e240dd64da38415b7324bcef8df5f19d1d9940a2d9197fe301d3a",
+    "runtimeTemplateSHA256": "9624c12a9d576217ad4deea5ead0fedcf3e38f6c3f53f75b6c871002edbf1b6c"
+  },
+  "src/tokens/RewardBase.sol:TokenFeatures": {
+    "initBytesBeforeArguments": 85,
+    "runtimeBytes": 57,
+    "creationTemplateSHA256": "7b562f8dcdaa83849ec6aae7b558b4107bce314d476bfe395e370289726452a1",
+    "runtimeTemplateSHA256": "d89337315510e61da46609fb79754eba8eaab183012868c9e383aa1369f86289"
+  },
+  "src/tokens/TokenDeployers.sol:DeployerSalt": {
+    "initBytesBeforeArguments": 85,
+    "runtimeBytes": 57,
+    "creationTemplateSHA256": "53770ac7fffe04fa848c5f90d30b3842a131b960666e7ef082d59f30283aa510",
+    "runtimeTemplateSHA256": "04d48b11f291c7512ef4b92d3b83fa6f4840ced64059ea001c3938d4cb42b175"
+  },
+  "src/tokens/TokenDeployers.sol:KraktTokenDeployer": {
+    "initBytesBeforeArguments": 16798,
+    "runtimeBytes": 1663,
+    "creationTemplateSHA256": "ec8761daaa6d46922fa53b6d1b39950acc817f699765dad5cf2119ecc39a8705",
+    "runtimeTemplateSHA256": "f9b1e832d7abd1792a96150d5544df9f27cbda8f4d148bb7d8bbc578bab5ab3e"
+  },
+  "src/libraries/TypeIds.sol:TypeIds": {
+    "initBytesBeforeArguments": 85,
+    "runtimeBytes": 57,
+    "creationTemplateSHA256": "b7db956cd0d672d6675acef3154b7cfaa3116d281747b4fcb71131bc8b1acfbe",
+    "runtimeTemplateSHA256": "063bb3b2d30f8c62bca166852d9d547d20b75d921206df77eb6aca7efa4dd653"
+  },
+  "src/libraries/Types.sol:Types": {
+    "initBytesBeforeArguments": 85,
+    "runtimeBytes": 57,
+    "creationTemplateSHA256": "aeecc4d37bb477551f3f26226147ceecc831862405fe6eb7849d01e9e4addde3",
+    "runtimeTemplateSHA256": "b06df6fb98f548d66995e0d12061236cd61d07ef65fa3cda6796c3aa2770ed4b"
+  },
+  "src/libraries/V3PoolDiscovery.sol:V3PoolDiscovery": {
+    "initBytesBeforeArguments": 85,
+    "runtimeBytes": 57,
+    "creationTemplateSHA256": "cb0bd0e6ced9a2e33076dc2a27601f277f68213e46f5a3e0cbfead127380cd1c",
+    "runtimeTemplateSHA256": "a689eb3f0272b9db7ec1d3cc293b1a83ba8de215ad71d462153cc3be0b0d76f9"
+  },
+  "src/libraries/V4PoolDiscovery.sol:V4PoolDiscovery": {
+    "initBytesBeforeArguments": 85,
+    "runtimeBytes": 57,
+    "creationTemplateSHA256": "a5a1418522730831cc32d2cd1a444dbd1abcb6790a30b4c953edfe55b018655f",
+    "runtimeTemplateSHA256": "91ac00372d0151c705a0ad7a8086b4f367132c073f4a09b3c4aab2cb5a3e8f6f"
+  }
+}

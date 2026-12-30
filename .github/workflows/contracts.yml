@@ -1,0 +1,32 @@
+name: Contract verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.7.1
+      - run: bash script/install-deps.sh
+      - run: forge build src --use 0.8.26 --sizes
+      - run: node script/check-abi.mjs --strict
+      - run: node release/verify-release.mjs
+      - name: Offline plan checker tests
+        run: node --test script/check-dual-plan.test.mjs
+      - name: Local Solidity tests
+        run: forge test --no-match-path '*fork*'

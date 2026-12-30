@@ -1,0 +1,395 @@
+{
+  "chainId": 57073,
+  "network": "Ink",
+  "startBlock": 65115257,
+  "startBlockHash": "0xb4c5d71e04cc3a3effdb7b9af8b38185b453fb53acaae20499a6082c8ba96173",
+  "endBlock": 65115483,
+  "runtimeSnapshotBlock": 65115657,
+  "contracts": {
+    "KRAKT_HOOK": {
+      "address": "0x6d1ae4baf0157054eca7eda1cc6cacc8a0dda0cc",
+      "artifact": "src/market/KraktHook.sol:KraktHook",
+      "block": 65115307,
+      "transaction": "0xa4d2831740825aa5bc29442fc2fceb082a5cdbc3a14ecf473dd5863d4d9f7361",
+      "runtimeBytes": 13964,
+      "runtimeSHA256": "41943e2ca7f7e5c9a3785df244b7f7c2b14fb249a3625b36b487ea3462e5f758"
+    },
+    "LAUNCH_FACTORY": {
+      "address": "0x5a239ce6ab6909983347139bc8f07b462129e849",
+      "artifact": "src/core/KraktFactory.sol:KraktFactory",
+      "block": 65115257,
+      "transaction": "0x6b939e1dad62ee97780124ab78aff8004dd633f0e33dd6e170a18362139542b6",
+      "runtimeBytes": 8782,
+      "runtimeSHA256": "52f78939e2b1deb2248ee2a19a6de2b7fa1dc010f4ca7d6d2f2d4148f13c5a92"
+    },
+    "MARKET_CORE": {
+      "address": "0xf8dea3af2ab0582071ad980b98c9a128f19d6f01",
+      "artifact": "src/core/KraktMarket.sol:KraktMarket",
+      "block": 65115262,
+      "transaction": "0xae0d5f58d7272cca72635921a1202b5f4881e366a94ee4f25e9abb044ad8bb77",
+      "runtimeBytes": 6331,
+      "runtimeSHA256": "054745d5850e9a45a5b3cb1de3c1564fe1c42d6a126c2ad00b1e684a5896d7bb"
+    },
+    "LAUNCH_REGISTRY": {
+      "address": "0x14428c22654b9260ad29ec5187fdc6c0496a0d08",
+      "artifact": "src/core/KraktRegistry.sol:KraktRegistry",
+      "block": 65115265,
+      "transaction": "0xf061efbb0d35a85f9bb3418e03b819a2395cb637c5acc4797a5d138d7304cdab",
+      "runtimeBytes": 3296,
+      "runtimeSHA256": "02b099e92bf5710f1270b5d63a860c6cd5cbbbd2accffc141413997b96faa4ee"
+    },
+    "VALUATION": {
+      "address": "0x91431326046ae2038b2b6fbc024680d1b35965be",
+      "artifact": "src/launch/PoolDiscoveryValuation.sol:PoolDiscoveryValuation",
+      "block": 65115268,
+      "transaction": "0xa55a8cf0b17f1fc8e46d6583e24ccf0b9095f879f2e40931f18a0bf8523b0d48",
+      "runtimeBytes": 17207,
+      "runtimeSHA256": "de017de116cfef3c1e82682dad9b1a0e1c6eebf218e4c61db999f8f367c06724"
+    },
+    "CURVES": {
+      "address": "0x489a8e22c591cfd8524c148e0cb191137aca15ce",
+      "artifact": "src/launch/LaunchCurve.sol:LaunchCurve",
+      "block": 65115305,
+      "transaction": "0xa4a66ec13d32c6e6f7d1947d3440d351c666d609684b2acb8dda40635b329994",
+      "runtimeBytes": 2033,
+      "runtimeSHA256": "65b84a30305065309e51414a45738be9f0a8357b9cf0210a3c2385a4c354c6a0"
+    },
+    "V4_ADAPTER": {
+      "address": "0x2922772bf5f4e07a9b95cdefb9efe1607a816793",
+      "artifact": "src/market/KraktLiquidity.sol:KraktLiquidity",
+      "block": 65115309,
+      "transaction": "0xa38536279ebb40f170adcf55a93559aed4cd81859c1a0a6e25729b395adc7529",
+      "runtimeBytes": 7610,
+      "runtimeSHA256": "9f158d9036df87dedf9c4e74d73f2b55b45d290fef51a7da458df1ccd3a8cc8f"
+    },
+    "REFERRALS": {
+      "address": "0xfa5b0365aed480f00f40826d0855003d7e0d6d1f",
+      "artifact": "src/fees/KraktReferrals.sol:KraktReferrals",
+      "block": 65115311,
+      "transaction": "0x0403642d3340580e920c7d1b97c1d2b817c9cdca19b9fb604d8bc4ebed028ebf",
+      "runtimeBytes": 1683,
+      "runtimeSHA256": "1bf520440736b39403614d846ccb11fc5ed7e3ed992f5d45cf1afb9443a9976e"
+    },
+    "FEE_LEDGER": {
+      "address": "0xd055d63e33e5416bf736e47af6a095d9de25242a",
+      "artifact": "src/fees/KraktFeeVault.sol:KraktFeeVault",
+      "block": 65115313,
+      "transaction": "0x5ed350f8db5ebb8e2c86e2f69fa2646324f4a31778a6928a747f540e6a6a2372",
+      "runtimeBytes": 24428,
+      "runtimeSHA256": "0dee4e84112a7e1928edbf3b2f4ac6ec375c80bfcb0820143072afd8d05defb3"
+    },
+    "CREATOR_LOCK": {
+      "address": "0xf0159c5c6066f188919178b0fb4db524d6109379",
+      "artifact": "src/market/KraktLock.sol:KraktLock",
+      "block": 65115316,
+      "transaction": "0xcfb44a20c028327ac3c2b650ca30c3a3bad16b9e4f4775f8175aff6b09a94cdd",
+      "runtimeBytes": 2017,
+      "runtimeSHA256": "21756f51250d15c15f16aed85fc66aff63cc6b4f2f47716520e80eff01d6af34"
+    },
+    "KRAKT_ROUTER": {
+      "address": "0x5fc35784cd75ecccb9dd5f0e92ddb80c1c7ec97d",
+      "artifact": "src/market/KraktRouter.sol:KraktRouter",
+      "block": 65115319,
+      "transaction": "0x00f3db2363947f024f2eb33705a62b541c13c9413cbd164961dbd40283a9ea48",
+      "runtimeBytes": 17439,
+      "runtimeSHA256": "5e22dcfb536e957e33a4ae88857029ad9b5b0eef213fa8e4a3c35ca4a06475a6"
+    },
+    "MARKET_TOKEN_DEPLOYER": {
+      "address": "0x320a0aae9730bd4b5fc4a65cfdde3fc40151cf22",
+      "artifact": "src/tokens/TokenDeployers.sol:KraktTokenDeployer",
+      "block": 65115326,
+      "transaction": "0x50ba9aef2b1a9bdf166bdd437a97de2a3c2f9b43a933b2c4fb49895003f3c8c8",
+      "runtimeBytes": 1663,
+      "runtimeSHA256": "d75ade7e37e399e12bb5f2780e43c867b881f565084071583c41578a6f4739f8"
+    },
+    "TAKEOVER": {
+      "address": "0xb425df3606c7de79cc27cabc021814c23fb6ec92",
+      "artifact": "src/community/KraktTakeover.sol:KraktTakeover",
+      "block": 65115332,
+      "transaction": "0x91639bb4d56a2f5eb14c5208e9f72a2493183c8eb327a92f2cd08cf698259046",
+      "runtimeBytes": 9873,
+      "runtimeSHA256": "74dfa263ea4bd01ed69b0c22f2e8e546c7bf62d36d9e33e26ad5ebea2ac7b11c"
+    },
+    "MARKET_MODULE": {
+      "address": "0x88da65480c0cb8b327f5d3bb047b6b98018ad20d",
+      "artifact": "src/community/KraktCommunityRewards.sol:KraktCommunityRewards",
+      "block": 65115335,
+      "transaction": "0x29ed84bf71d1c7d60d2e924ac0392a8195e5fb2ad57e87e6a6fe4eb6ba5cd67e",
+      "runtimeBytes": 21048,
+      "runtimeSHA256": "6db6c1836fbb33cec54c88b3b7d008e4537ad5b0424c1d5ffd72b66434609bc8"
+    },
+    "PROJECT_BUYBACK": {
+      "address": "0xe12fde9e69fd8224f048be308984c2d8ae1f9043",
+      "artifact": "src/project/KraktBuyback.sol:KraktBuyback",
+      "block": 65115337,
+      "transaction": "0x08db4066de82b5990367e7c363c9fa2134b0f23d5015c07df7b674191fc70d9b",
+      "runtimeBytes": 5003,
+      "runtimeSHA256": "752db53226430a074c4b948f7a16010abbf1c3a33870611b047af6711a4bb2f9"
+    },
+    "AUTO_LIQUIDITY": {
+      "address": "0x7129f0ccf912a1c2fdfe312b39c4f9e639989674",
+      "artifact": "src/project/KraktAutoLiquidity.sol:KraktAutoLiquidity",
+      "block": 65115339,
+      "transaction": "0xb6ec2940039764b1105fe1d8daf2d2fcc07a36aa7e1e5ea874902c235ac79293",
+      "runtimeBytes": 8415,
+      "runtimeSHA256": "5d02400bdd4c8041d4e6bb414eb74a5ee63358b820045c2029a89aa973d23923"
+    },
+    "PROJECT_MODULE": {
+      "address": "0x1ef9ee756d57f339a97924b4bcfabe7bcb2cb307",
+      "artifact": "src/project/KraktProjectModule.sol:KraktProjectModule",
+      "block": 65115342,
+      "transaction": "0x971cf5c2e1f027883b2c85f2065e39936d7e497618adb370f4b18b2c0db14084",
+      "runtimeBytes": 24373,
+      "runtimeSHA256": "5203819927399e43dd32c7e5d4be002164553970b3e4ba29fad907351014d725"
+    },
+    "COIN_NFT": {
+      "address": "0x026149c26cf7ccf77097e5482331cfd06f09f827",
+      "artifact": "src/nft/KraktCoinNft.sol:KraktCoinNft",
+      "block": 65115360,
+      "transaction": "0x10ee26da24b343c16ea1195270b072b6958d941715dad5405101bdf1e3bf254f",
+      "runtimeBytes": 11218,
+      "runtimeSHA256": "235899c18c9a2e847574033f03b376aa5e5c2677b3795778100fe800583a317f"
+    },
+    "NFT_MODULE": {
+      "address": "0xa9e3f32f8bd208cd455ee64f34ed6d574dfebb9b",
+      "artifact": "src/project/KraktProjectModule.sol:KraktProjectModule",
+      "block": 65115362,
+      "transaction": "0x48cbbf453d3040f42def83c4a6894dd35ae44d2a71f05db9ae3ed1851d8b384d",
+      "runtimeBytes": 24373,
+      "runtimeSHA256": "115f4c000934bd0c47038a11836d340f7b27482202be221366f5008b971f9897"
+    },
+    "NFT_404": {
+      "address": "0x34bf8aea48d2e373c31bc38b08419bddc5744478",
+      "artifact": "src/nft/Krakt404Nft.sol:Krakt404Nft",
+      "block": 65115364,
+      "transaction": "0x69084f735855e39b0f001667f9acfc198e90aa4f2c62bf6ac393e9561f7cac5a",
+      "runtimeBytes": 11554,
+      "runtimeSHA256": "c946665c6cdb0b0c170489db349f77f67e689f5be9ac8a6d301c499b6d78961a"
+    },
+    "MODULE_404": {
+      "address": "0x2e6bb35aa5ed80b97c7fce745f413a24bb1c0b8a",
+      "artifact": "src/project/KraktProjectModule.sol:KraktProjectModule",
+      "block": 65115366,
+      "transaction": "0x0d132de4d8009079a4567964c5f83481445872e34728545e2d2af41b778a4301",
+      "runtimeBytes": 24373,
+      "runtimeSHA256": "9ec83284a8d2e697c107534062b1a7420b66ec6c8977a5338362f0f62e12a638"
+    },
+    "DUAL_NFT": {
+      "address": "0xd28fb5c84f4376054a88daf54a3d4c4d1f39aec1",
+      "artifact": "src/nft/KraktDualNft.sol:KraktDualNft",
+      "block": 65115369,
+      "transaction": "0x0a53e51288cf6dc436eebf682284ca7994a5cca9a2eafd9a4327a50c7e26fdbd",
+      "runtimeBytes": 19416,
+      "runtimeSHA256": "f987f64f8fee45bb35de15ea1001df00a76d854555b8119f6c1351a27871d0ed"
+    },
+    "DUAL_MODULE": {
+      "address": "0xfb018db01636569c181ea2fad04d6059853d153e",
+      "artifact": "src/nft/KraktDualProjectModule.sol:KraktDualProjectModule",
+      "block": 65115371,
+      "transaction": "0x6929cbd58b787d706d892e2a37d36cec7bb5f549daa1bae22481456ca64ab0f4",
+      "runtimeBytes": 24407,
+      "runtimeSHA256": "a65eddc9c281215df21cc475de0f70c3780439810c89db4d85e7473a528e3a1a"
+    },
+    "TOKEN_DEPLOYER_404": {
+      "address": "0xf157d23700c5db752034257a262aaa7a412aad72",
+      "artifact": "src/tokens/Krakt404Deployer.sol:Krakt404Deployer",
+      "block": 65115373,
+      "transaction": "0x3f5e53b1a4a325c9e9d8ce7fd65d9b7890511164c2d196de07075a32a250a4f1",
+      "runtimeBytes": 1837,
+      "runtimeSHA256": "012e4dc8a79cee1468adea3a5aacf57964cf9d3fd8db1913213a1e133771ba76"
+    },
+    "DROP_FACTORY": {
+      "address": "0x3b5d943078f18be21700f6b14dd2e06ed3c05ae5",
+      "artifact": "src/nft/KraktDropFactory.sol:KraktDropFactory",
+      "block": 65115376,
+      "transaction": "0x559f6eee7a123bbc4416823b25c405646a8e8421e3fd687ac3c71f63a2b251bd",
+      "runtimeBytes": 2854,
+      "runtimeSHA256": "cfc2c5831d8c59ee4ad323da44cefd9eb57cc5a7833ab340bb96be5e82fba3d8"
+    },
+    "NFT_MARKET": {
+      "address": "0xfb1c492c363e0f4327091939100e75539e59efbe",
+      "artifact": "src/nft/KraktNftMarket.sol:KraktNftMarket",
+      "block": 65115378,
+      "transaction": "0x71d31361dd867da4f842e2c50fefbfaf9fa0109ed660b5e2b58a0088288c8cf4",
+      "runtimeBytes": 10189,
+      "runtimeSHA256": "dc52856c7bd4e53505e8ff1a0f76b404b18ce69f5e144d3cb5e3656e128dbdc8"
+    },
+    "KRAKT_ORDERS": {
+      "address": "0xe355be19ff120de98daad887a2840ba90abc659e",
+      "artifact": "src/market/KraktOrders.sol:KraktOrders",
+      "block": 65115386,
+      "transaction": "0x3a74250278861eeddfe4d5e306c752ab5e891154037a80e0c80ec0cdac2a47b0",
+      "runtimeBytes": 6621,
+      "runtimeSHA256": "dad53519334b34b9768b446074604159dbf5142ed4175bf257a1c08853beb497"
+    },
+    "KRAKT_BURNER_IMPLEMENTATION": {
+      "address": "0x70bca4864bc6666335fc6cc5fb3fce0bbb59f0c6",
+      "artifact": "src/fees/KraktBurner.sol:KraktBurner",
+      "block": 65115391,
+      "transaction": "0x983d6dfcd5734c47c1fc2056613235cb8b8dba1fd24605265e106eac48b0e7e6",
+      "runtimeBytes": 11695,
+      "runtimeSHA256": "0f360826ba8396b9611378f50ddded5f4ec04fb9b5a2bd3d2d74c4b23f16408c"
+    },
+    "KRAKT_BURNER": {
+      "address": "0xa9d9b5c1627ff2063f726cb8d849a98d355a8938",
+      "artifact": "src/fees/KraktFeeProxy.sol:KraktFeeProxy",
+      "block": 65115393,
+      "transaction": "0xafec0eeaeb83016ded8e6a0646d7f044e1efd368149ae1ce125065c3272c38b9",
+      "runtimeBytes": 1292,
+      "runtimeSHA256": "1c5eea4d310982c21a806a3af0aa36e66de2400ebb05100823aaaf2289d062dd"
+    },
+    "KRAKT_SWAP": {
+      "address": "0xecbca352acc4ed83ee98262eededa35fcf18da4a",
+      "artifact": "src/market/KraktSwap.sol:KraktSwap",
+      "block": 65115395,
+      "transaction": "0x6d6d0a237bcfa5517b7935a88c38ac0ef6436ca2ae4358368ad517ec42733049",
+      "runtimeBytes": 24270,
+      "runtimeSHA256": "8f6c990028aa405c58135269367a9252b974ac270592927e18905d1d3d466393"
+    },
+    "SWAP_QUOTER": {
+      "address": "0x54dfdbb2472752fca29a31d1cf265a37a994c8f8",
+      "artifact": "src/lens/KraktSwapQuoter.sol:KraktSwapQuoter",
+      "block": 65115432,
+      "transaction": "0x66b3819b326d06cf0e2743c205e176df406cff7f03d7ec47c54c9457c9846117",
+      "runtimeBytes": 5650,
+      "runtimeSHA256": "409b5c0fede608e42afba68240e628aefe30002296c3d45542004c432ed496aa"
+    },
+    "FEE_CONVERTER_IMPLEMENTATION": {
+      "address": "0xbbe855c22506c8a7edbd5cfb678a73aed3b8ea6a",
+      "artifact": "src/fees/KraktFeeConverter.sol:KraktFeeConverter",
+      "block": 65115434,
+      "transaction": "0xdca5d64ecba37777abcad81dc6eb6d85fcf64edc1fffe3ec89f94d75d5559408",
+      "runtimeBytes": 23226,
+      "runtimeSHA256": "238f777874b04ab0b09692215375a97d628bb639c64d301671dec246e9efbe19"
+    },
+    "FEE_CONVERTER": {
+      "address": "0x1bfcb6af053433dda8f1312c9d3ed8fa4d370d01",
+      "artifact": "src/fees/KraktFeeProxy.sol:KraktFeeProxy",
+      "block": 65115436,
+      "transaction": "0x7cb25a73a81c98c6253b0ba1572bb0ab4830bc6bc5da3668f19f2d3744ca4981",
+      "runtimeBytes": 1292,
+      "runtimeSHA256": "93e6831ea0c8ed4ec3dcc816e3123ab90ae369ad8e4e0eccca07a0115ad32cab"
+    },
+    "MARKET_LENS": {
+      "address": "0xf11da7c220046dd0ec849aef72cb69c2a80fc94f",
+      "artifact": "src/lens/KraktLens.sol:KraktLens",
+      "block": 65115469,
+      "transaction": "0x6ac83ba99e5ed4d437ceb9b73fbb7ccb593d23dac8de154c7452beae07c2c85f",
+      "runtimeBytes": 8298,
+      "runtimeSHA256": "8883da4a853edd9d7b6d28d7dbfa51742362b0973cd3953c05708be729565a69"
+    },
+    "PROFILE_LENS": {
+      "address": "0xeb99d4fbeb2fbbc76951975607311d501af103c7",
+      "artifact": "src/lens/KraktProfileLens.sol:KraktProfileLens",
+      "block": 65115471,
+      "transaction": "0x7d5b474bd1dd6d6c1715b0aabf0e65cc23441e29c2da052904a04861a8ddd839",
+      "runtimeBytes": 7574,
+      "runtimeSHA256": "05a762f65cac516b90bba9fe34bf6472cd5e04b19e2f717383256bbad6f7c53e"
+    },
+    "MARKET_QUOTER": {
+      "address": "0x6f1ce518b315d4491543bf277f504c1e6ec99305",
+      "artifact": "src/lens/KraktQuoter.sol:KraktQuoter",
+      "block": 65115474,
+      "transaction": "0x7ea362ca98f9a77182874eac8c9ebefd98c660dfdce86d14f0029ad0ff577bad",
+      "runtimeBytes": 12124,
+      "runtimeSHA256": "067da3fa25df71166db18d012d9c3cb0a70adc5247b358ce2bd3435af6f401e7"
+    },
+    "LOCK_BOX_IMPLEMENTATION": {
+      "address": "0xbaf0efa5f38d5916508af7c7c4c4d1cf7c2b3a30",
+      "artifact": "src/market/KraktLock.sol:KraktLockBox",
+      "block": 65115316,
+      "transaction": "0xcfb44a20c028327ac3c2b650ca30c3a3bad16b9e4f4775f8175aff6b09a94cdd",
+      "createdBy": "CREATOR_LOCK",
+      "runtimeBytes": 3733,
+      "runtimeSHA256": "28b95153198f2028fd2447c10e5becc2bfda5de21d02a6a1ef1176b29fb9916d"
+    },
+    "TOKEN_IMPLEMENTATION": {
+      "address": "0x3525422ff011d6e0433e9884c24f48c32944543d",
+      "artifact": "src/tokens/KraktToken.sol:KraktToken",
+      "block": 65115326,
+      "transaction": "0x50ba9aef2b1a9bdf166bdd437a97de2a3c2f9b43a933b2c4fb49895003f3c8c8",
+      "createdBy": "MARKET_TOKEN_DEPLOYER",
+      "runtimeBytes": 14183,
+      "runtimeSHA256": "a6107f1d4aac67edf61ada33366321d7c0b7152f7a866a6bdf0995401f73ffe4"
+    },
+    "COIN_NFT_COLLECTION": {
+      "address": "0x032188a02a6fe6e1b69bdc9ae922c226fc92d9de",
+      "artifact": "src/nft/KraktCollection.sol:KraktCollection",
+      "block": 65115360,
+      "transaction": "0x10ee26da24b343c16ea1195270b072b6958d941715dad5405101bdf1e3bf254f",
+      "createdBy": "COIN_NFT",
+      "runtimeBytes": 12008,
+      "runtimeSHA256": "69ae571eaecabeafd5ca57c764c25d7d35615ea3df7cc54c43a905c1a1f6ce4e"
+    },
+    "NFT_404_COLLECTION": {
+      "address": "0x5d7045e511c6b4e16aa7bacda7c058c54da5fcd8",
+      "artifact": "src/nft/KraktCollection.sol:KraktCollection",
+      "block": 65115364,
+      "transaction": "0x69084f735855e39b0f001667f9acfc198e90aa4f2c62bf6ac393e9561f7cac5a",
+      "createdBy": "NFT_404",
+      "runtimeBytes": 12008,
+      "runtimeSHA256": "69ae571eaecabeafd5ca57c764c25d7d35615ea3df7cc54c43a905c1a1f6ce4e"
+    },
+    "DUAL_EDITION_IMPLEMENTATION": {
+      "address": "0x5def13aef015e1371b27ba5fb89f2534a314e9e5",
+      "artifact": "src/nft/KraktDualEdition.sol:KraktDualEdition",
+      "block": 65115369,
+      "transaction": "0x0a53e51288cf6dc436eebf682284ca7994a5cca9a2eafd9a4327a50c7e26fdbd",
+      "createdBy": "DUAL_NFT",
+      "runtimeBytes": 6169,
+      "runtimeSHA256": "c32363c99844b864a8b300b2a1999ff50c8fa0db408b3991de976c1b832d4bc1"
+    },
+    "TOKEN_404_IMPLEMENTATION": {
+      "address": "0x656215aaa5c41283037652c30374c5be0247b190",
+      "artifact": "src/tokens/Krakt404Token.sol:Krakt404Token",
+      "block": 65115373,
+      "transaction": "0x3f5e53b1a4a325c9e9d8ce7fd65d9b7890511164c2d196de07075a32a250a4f1",
+      "createdBy": "TOKEN_DEPLOYER_404",
+      "runtimeBytes": 13572,
+      "runtimeSHA256": "5f9af9a95d156ddd8c4e2c5e18422569104abd35e81daf43001c68cb08497e60"
+    },
+    "CARDS_404_IMPLEMENTATION": {
+      "address": "0x1dd3bad90659935826528223057612b79a9e8930",
+      "artifact": "src/nft/Krakt404Cards.sol:Krakt404Cards",
+      "block": 65115373,
+      "transaction": "0x3f5e53b1a4a325c9e9d8ce7fd65d9b7890511164c2d196de07075a32a250a4f1",
+      "createdBy": "TOKEN_DEPLOYER_404",
+      "runtimeBytes": 4100,
+      "runtimeSHA256": "a19720d5e7defec36dd8ac4c5babb453b31dfd5261d30013c5033c1311d5fd31"
+    },
+    "NFT_ESCROW": {
+      "address": "0xf3e625b607d38c42620ef6e9665e47c86242eb84",
+      "artifact": "src/nft/KraktNftMarket.sol:KraktNftEscrow",
+      "block": 65115378,
+      "transaction": "0x71d31361dd867da4f842e2c50fefbfaf9fa0109ed660b5e2b58a0088288c8cf4",
+      "createdBy": "NFT_MARKET",
+      "runtimeBytes": 594,
+      "runtimeSHA256": "29837be04ffb2dcd0705ee58ad303d28d87550e2834c3ad9003e4767bd41ab68"
+    },
+    "DROP_COLLECTION": {
+      "address": "0x4dc5caf887b7cfb5e34521aa573d7673febc17f3",
+      "artifact": "src/nft/KraktCollection.sol:KraktCollection",
+      "block": 65115376,
+      "transaction": "0x559f6eee7a123bbc4416823b25c405646a8e8421e3fd687ac3c71f63a2b251bd",
+      "createdBy": "DROP_FACTORY",
+      "runtimeBytes": 12008,
+      "runtimeSHA256": "69ae571eaecabeafd5ca57c764c25d7d35615ea3df7cc54c43a905c1a1f6ce4e"
+    },
+    "DROP_IMPLEMENTATION": {
+      "address": "0x4a14c6ef49135eeafb6597e922c8a68a9f173c6b",
+      "artifact": "src/nft/KraktDrop.sol:KraktDrop",
+      "block": 65115376,
+      "transaction": "0x559f6eee7a123bbc4416823b25c405646a8e8421e3fd687ac3c71f63a2b251bd",
+      "createdBy": "DROP_FACTORY",
+      "runtimeBytes": 10906,
+      "runtimeSHA256": "660d9996c13a6b2139891bd4703964a2ab67918905e6377e41be5db9da6e59bf"
+    }
+  },
+  "externalDependencies": {
+    "POOL_MANAGER": "0x360e68faccca8ca495c1b759fd9eee466db9fb32",
+    "STATE_VIEW": "0x76fd297e2d437cd7f76d50f01afe6160f86e9990",
+    "USD_ASSET": "0x2d270e6886d130d724215a266106e6832161eaed",
+    "V3_FACTORY": "0x640887a9ba3a9c53ed27d0f7e8246a4f933f3424",
+    "WRAPPED_NATIVE": "0x4200000000000000000000000000000000000006"
+  }
+}
