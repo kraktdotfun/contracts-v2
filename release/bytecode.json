@@ -11,30 +11,6 @@
     "creationTemplateSHA256": "82365f82db724ac1f6d66551a6634da66c103e2cf678889f0e0fd1b0e9861fca",
     "runtimeTemplateSHA256": "e0495000d673a2430269f595fd497ec2df0e35640f40275e80b0245e78a02240"
   },
-  "src/nft/Krakt404Cards.sol:Krakt404Cards": {
-    "initBytesBeforeArguments": 4415,
-    "runtimeBytes": 4100,
-    "creationTemplateSHA256": "a72c2a3aa4544fb3ba566a8d9aad9313953d4c8a54075b27868da20c8230c7a5",
-    "runtimeTemplateSHA256": "60ab54f4ee91c9475d66d4685e3b090c7dcf0ecd395d1a844cee192bd2c2d40f"
-  },
-  "src/tokens/Krakt404Deployer.sol:Krakt404Deployer": {
-    "initBytesBeforeArguments": 20949,
-    "runtimeBytes": 1837,
-    "creationTemplateSHA256": "43586314e5bd9518a64869992c44c57830fb08484a57c81c23f67727274dad94",
-    "runtimeTemplateSHA256": "5424226795a4dd4a81d0c0e7d7593d0772e74d68434a3b4fe94e891601962186"
-  },
-  "src/nft/Krakt404Nft.sol:Krakt404Nft": {
-    "initBytesBeforeArguments": 24070,
-    "runtimeBytes": 11554,
-    "creationTemplateSHA256": "be80655581f531c83087f483cf31acad4c51f88c869c4b65a18ab4a320f0f458",
-    "runtimeTemplateSHA256": "4887a2ac7c37d8193d340901f77d83ecd4f4dcb0057b6a09215beda25dd205b9"
-  },
-  "src/tokens/Krakt404Token.sol:Krakt404Token": {
-    "initBytesBeforeArguments": 14222,
-    "runtimeBytes": 13572,
-    "creationTemplateSHA256": "cbfbd5c276a4f5d220129745165cf5a17887cabc74a65466e74bc68dbf032770",
-    "runtimeTemplateSHA256": "068fc0126088c949946c019aa34d26e7c3ac22f613496a70edc3fffa94ce7d1f"
-  },
   "src/project/KraktAutoLiquidity.sol:KraktAutoLiquidity": {
     "initBytesBeforeArguments": 8827,
     "runtimeBytes": 8415,
@@ -53,53 +29,11 @@
     "creationTemplateSHA256": "cd1bc11e9fff68da1b62b7d240202c470c85a8ae31f36f5a9d72c31b6af021d6",
     "runtimeTemplateSHA256": "9d43b24b9f5a7bc9e3a484b1766f9abcd4c42537caaa1f80dc6ca160d4e9d489"
   },
-  "src/nft/KraktCoinNft.sol:KraktCoinNft": {
-    "initBytesBeforeArguments": 23734,
-    "runtimeBytes": 11218,
-    "creationTemplateSHA256": "231a0e825c7381721de70fdec6d2292d9db858fe4fc6116e412293b34100d858",
-    "runtimeTemplateSHA256": "c9c29fabd421f2e7c071ddc51e2fe2449d93f41071271ed38056bc7ba27fcaaf"
-  },
-  "src/nft/KraktCollection.sol:KraktCollection": {
-    "initBytesBeforeArguments": 12221,
-    "runtimeBytes": 12008,
-    "creationTemplateSHA256": "ff4cac10d7bf53424f07069543ff550fab000499b36f3f60107401081ec44d82",
-    "runtimeTemplateSHA256": "69ae571eaecabeafd5ca57c764c25d7d35615ea3df7cc54c43a905c1a1f6ce4e"
-  },
   "src/community/KraktCommunityRewards.sol:KraktCommunityRewards": {
     "initBytesBeforeArguments": 22003,
     "runtimeBytes": 21048,
     "creationTemplateSHA256": "3555dbecb252ab7757b11f46d68e65abaf859ca6d1d7a2c3bc02daf3b3517b2c",
     "runtimeTemplateSHA256": "657fa79c5f2f5ad7ca2c415efb6fa8294008d26301d56494fe2dbb2dd596df1c"
-  },
-  "src/nft/KraktDrop.sol:KraktDrop": {
-    "initBytesBeforeArguments": 11163,
-    "runtimeBytes": 10906,
-    "creationTemplateSHA256": "add1f70de94bf2fe0b60497268c4f37836efaf5332da09fc0bb9f228e73da19e",
-    "runtimeTemplateSHA256": "bfa88838e73ff2793b8d1309e3fa5038abda98b243f42158a00a9e447eb50849"
-  },
-  "src/nft/KraktDropFactory.sol:KraktDropFactory": {
-    "initBytesBeforeArguments": 26785,
-    "runtimeBytes": 2854,
-    "creationTemplateSHA256": "75539f82038bb1c0cbe12831f19f6043f834e2129d99d612bfa43afb192368b2",
-    "runtimeTemplateSHA256": "cf3bec4fc7ad2da6a7eb7774ea532c7ec52ed36ed15f953e7b02247e35bb5ff1"
-  },
-  "src/nft/KraktDualEdition.sol:KraktDualEdition": {
-    "initBytesBeforeArguments": 6382,
-    "runtimeBytes": 6169,
-    "creationTemplateSHA256": "84629d2b87da006abf3195dd2ac3e54a2a69c97d45e8d5660a4d95fcd81d32ed",
-    "runtimeTemplateSHA256": "c32363c99844b864a8b300b2a1999ff50c8fa0db408b3991de976c1b832d4bc1"
-  },
-  "src/nft/KraktDualNft.sol:KraktDualNft": {
-    "initBytesBeforeArguments": 26100,
-    "runtimeBytes": 19416,
-    "creationTemplateSHA256": "c929921e721a981487fa58db49f62ce9afe2f2d41c2e71a8da813d6169e7ba9c",
-    "runtimeTemplateSHA256": "1fff85f7dded5f0e621c46905b09e37306cdb363f9a429cc7a792ed5bafa90b8"
-  },
-  "src/nft/KraktDualProjectModule.sol:KraktDualProjectModule": {
-    "initBytesBeforeArguments": 25584,
-    "runtimeBytes": 24407,
-    "creationTemplateSHA256": "4e17d45bd43e920ee5a109bac7edc2558926c3a6430c576009ad0a8ac2625b85",
-    "runtimeTemplateSHA256": "b5e016b49fa355c888b00b23f706831e6d518977399b0b7d18a1d32211f4a911"
   },
   "src/core/KraktFactory.sol:KraktFactory": {
     "initBytesBeforeArguments": 9012,
@@ -160,18 +94,6 @@
     "runtimeBytes": 6331,
     "creationTemplateSHA256": "2155581cf0d64c4101711ce9a9f584472a7bfbc293a0e70c1a94267ddf627006",
     "runtimeTemplateSHA256": "054745d5850e9a45a5b3cb1de3c1564fe1c42d6a126c2ad00b1e684a5896d7bb"
-  },
-  "src/nft/KraktNftMarket.sol:KraktNftEscrow": {
-    "initBytesBeforeArguments": 638,
-    "runtimeBytes": 594,
-    "creationTemplateSHA256": "63c0822e2fae71c1c01853d10355ea5146adda1544514e709825430f0e177cc3",
-    "runtimeTemplateSHA256": "aeaf4d5a2cd4c337330bb94824c71832cfea3cc320e0039d4c45be5a09ea6590"
-  },
-  "src/nft/KraktNftMarket.sol:KraktNftMarket": {
-    "initBytesBeforeArguments": 11342,
-    "runtimeBytes": 10189,
-    "creationTemplateSHA256": "c55f74956b931fc42fbf4b0eb6006912901e3e9725060b7711393451b1245427",
-    "runtimeTemplateSHA256": "5ae76edb55f6950272ec9953388115adb1d4a15c2f3cca18e080b28f0c240d46"
   },
   "src/market/KraktOrders.sol:KraktOrders": {
     "initBytesBeforeArguments": 6945,

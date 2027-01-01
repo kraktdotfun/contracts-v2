@@ -21,7 +21,7 @@ export function verifyFiles() {
         files.add(path);
     }
     for (const path of ["foundry.toml", "remappings.txt", "script/Deploy.s.sol", "script/install-deps.sh",
-        "script/check-dual-plan.mjs", "release/verify-build.mjs", "release/verify-plans.mjs",
+        "script/check-plan.mjs", "release/verify-build.mjs", "release/verify-plans.mjs",
         "release/bytecode.json", "release/deployment-bytecode.json", "release/fee-storage.json"]) assert(files.has(path), "Missing checksum for " + path);
     return files;
 }

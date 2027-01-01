@@ -13,42 +13,12 @@ import {ModifyLiquidityParams} from "@uniswap/v4-core/src/types/PoolOperation.so
 import {KraktFactory} from "../../../src/core/KraktFactory.sol";
 import {TypeIds} from "../../../src/libraries/TypeIds.sol";
 import {KraktRewards} from "../../../src/modules/KraktRewards.sol";
-import {EntropyUser} from "../../../src/project/EntropyUser.sol";
 import {KraktAutoLiquidity} from "../../../src/project/KraktAutoLiquidity.sol";
 import {KraktBuyback} from "../../../src/project/KraktBuyback.sol";
 import {KraktProjectModule} from "../../../src/project/KraktProjectModule.sol";
 import {ToolClone} from "../../../src/project/PoolTool.sol";
-import {RewardStream} from "../../../src/project/RewardStream.sol";
 import {RewardBase} from "../../../src/tokens/RewardBase.sol";
 import {KraktBase} from "../KraktBase.sol";
-
-/// @dev Stands in for Pyth Entropy: hands out numbered requests and delivers a number when told to.
-contract TestEntropy {
-    uint128 public constant FEE = 0.0001 ether;
-    uint64 public last;
-    mapping(uint64 sequence => address) public asker;
-
-    function getFeeV2(uint32) external pure returns (uint128) {
-        return FEE;
-    }
-
-    function getDefaultProvider() external view returns (address) {
-        return address(this);
-    }
-
-    mapping(uint64 sequence => uint32) public gasFor;
-
-    function requestV2(uint32 gasLimit) external payable returns (uint64) {
-        require(msg.value == FEE, "fee");
-        (asker[++last], gasFor[last]) = (msg.sender, gasLimit);
-        return last;
-    }
-
-    /// @dev Delivers with exactly the gas the request paid for.
-    function deliver(uint64 sequence, bytes32 random) external {
-        EntropyUser(asker[sequence])._entropyCallback{gas: gasFor[sequence]}(sequence, address(this), random);
-    }
-}
 
 /// @dev Gives ETH to everyone with liquidity at a pool's price.
 contract Donor {

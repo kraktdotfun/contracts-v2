@@ -75,20 +75,8 @@ abstract contract KraktBase is Deploy, Test {
     function _turnOnOptionalFeatures() internal virtual {
         vm.startPrank(owner);
         d.factory.setLaunchesPaused(false);
-        if (address(d.dropFactory) != address(0)) {
-            d.dropFactory.setSettings(false, false);
-            _openNftType(TypeIds.COIN_NFT);
-            _openNftType(TypeIds.KRAKT_404);
-            _openNftType(TypeIds.DUAL_NFT);
-        }
         d.factory.setSocialLaunchEnabled(true);
         vm.stopPrank();
-    }
-
-    /// @dev The test owner opens the registered NFT types without changing their modules or fee masks.
-    function _openNftType(bytes32 id) internal {
-        (address module, uint16 fee, uint8 mask, uint8 kind,,, address deployer) = d.registry.tokenTypes(id);
-        d.registry.setTokenType(id, KraktRegistry.TokenType(module, fee, mask, kind, false, true, deployer));
     }
 
     /// @dev Override to keep the deployed treasury, referral, creator and buyback shares.
@@ -98,7 +86,7 @@ abstract contract KraktBase is Deploy, Test {
 
     /// @dev The second half of the ownership handover, which only the new owner can do.
     function _acceptOwnership() internal {
-        Ownable2Step[10] memory owned = _owned(d);
+        Ownable2Step[8] memory owned = _owned(d);
         for (uint256 i; i < owned.length; ++i) {
             vm.prank(owner);
             owned[i].acceptOwnership();
@@ -151,7 +139,6 @@ abstract contract KraktBase is Deploy, Test {
         config.socialVerifier = verifier;
         config.jobGas = vm.envOr("JOB_GAS", uint256(JOB_GAS));
         config.socialClaimWindow = 3 days;
-        config.nfts = true;
         if (bytes(rpc).length != 0) {
             // A pinned block (`INK_BLOCK`) lets Foundry keep the fork's state on disk, so a full run does not flood the RPC.
             uint256 pinned = _inkBlock();

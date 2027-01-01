@@ -12,10 +12,4 @@ library TypeIds {
     bytes32 internal constant MEMECOIN = keccak256("KRAKT_TYPE_MEMECOIN");
     /// @notice Project token with a project fee of up to 3%.
     bytes32 internal constant PROJECT = keccak256("KRAKT_TYPE_PROJECT");
-    /// @notice Dual launch with backed and permanent editions and a fixed allocation to NFT rewards.
-    bytes32 internal constant DUAL_NFT = keccak256("KRAKT_TYPE_DUAL_NFT");
-    /// @notice Token with an associated NFT collection and a project fee of up to 3%.
-    bytes32 internal constant COIN_NFT = keccak256("KRAKT_TYPE_COIN_NFT");
-    /// @notice Krakt 404 token with balance-linked cards and a project fee of up to 3%.
-    bytes32 internal constant KRAKT_404 = keccak256("KRAKT_TYPE_404");
 }

@@ -16,7 +16,7 @@ flowchart TD
     H -->|Platform fee| V[KraktFeeVault]
     E[External swap] --> S[KraktSwap]
     S -->|Outside fee| V
-    L[V1 ledger] -. Separate V1 activation required .-> V
+    L[V1 ledger] -->|Platform fee| V
     V -->|Native or unwrapped WETH| A[ETH accounting]
     V -->|Direct KRAKT burn share| D[Burn KRAKT]
     V -->|Other assets and remaining KRAKT| C[Conversion batches]
@@ -36,14 +36,9 @@ An unused attribution share goes to treasury. Attribution requires a valid trade
 - [KraktFeeVault](../src/fees/KraktFeeVault.sol) has fixed code. It accounts separately for platform allocations and each market's project fees.
 - [KraktFeeConverter](../src/fees/KraktFeeConverter.sol) and [KraktBurner](../src/fees/KraktBurner.sol) run behind distinct [fee proxies](../src/fees/KraktFeeProxy.sol). The factory owner can replace either implementation immediately.
 - The vault owner can change future shares and send funded burner ETH to the current treasury. Review [owner controls](OWNER-CONTROLS.md) before relying on policy defaults.
-- The Ink deployment reads existing V1 contracts. V1 routing remains under V1 control. Check `v1RewardsActive()` before advertising V1 attribution through KraktSwap.
-
-## NFT custody
-
-[KraktNftMarket](../src/nft/KraktNftMarket.sol) supports nonce-based listings and explicit escrow for collections without a listing nonce. Track the seller separately from the escrow contract. Pausing the market leaves cancellations and recovery available.
-[Dual](DUAL.md) has separate accounting for reserved coins, outstanding previews, backed editions and permanent editions.
+- On Ink, V1 platform fees are routed to this vault. That route remains under V1 control. Read `v1RewardsActive()` for its current state before advertising V1 attribution through KraktSwap.
 
 ## Deployment review
 
-Read [Deploy.s.sol](../script/Deploy.s.sol) together with the [offline plan checker](../script/check-dual-plan.mjs).
+Read [Deploy.s.sol](../script/Deploy.s.sol) together with the [offline plan checker](../script/check-plan.mjs).
 Review dependency addresses, owner roles, initialization arguments, the hook permission bits and opening transactions. Reconcile each deployed address and ownership transfer independently. A successful local build establishes reproducibility only.

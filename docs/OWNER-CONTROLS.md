@@ -13,8 +13,6 @@ All of these owner changes take effect in the successful transaction. There is n
 | KraktSwap owner | Manage the taxed asset registry with `setFeeTax`. The count has no 64-token cap. Read `feeTaxAssetsPage(offset, limit)` in pages of up to 64 at a single block because removals can reorder the set. |
 | Factory owner | Call `setClaimWindow` on each social rewards implementation in use. The window is 1 hour to 365 days for future launches. Existing launch deadlines are preserved. |
 | Market registry owner | Set `KraktTakeover.setVotingRules` for future proposals. Coin age is 1–90 days, voting 1–14 days, execution 1–7 days, proposer cooldown 1–30 days and quorum 1,000–10,000 basis points. Existing votes and recorded cooldowns retain their original terms. |
-| Market registry owner | Set `setNftRewardDuration` to 1 hour through 365 days. The default is 7 days. A stream uses the new value when funding next starts or renews its payout period. Accrued balances are preserved. |
-| NFT marketplace owner | Call `setPaused(true)` to stop new orders and fills. Sellers retain cancellation and recovery rights. Call `setPaused(false)` to resume. See [listing and escrow rules](DEVELOPERS.md). |
 
 ## Fee upgrades
 

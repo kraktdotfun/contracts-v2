@@ -1,8 +1,8 @@
 # Krakt V2
 
-Krakt is a token launchpad and exchange on [Ink](https://inkonchain.com). The V2 contracts support token launches, trading through Uniswap v4 and NFT collections.
+Krakt is a token launchpad and exchange on [Ink](https://inkonchain.com). The V2 contracts support token launches and trading through Uniswap v4.
 
-**[View all 46 deployed contracts](deployments/README.md)** · [Addresses in JSON](deployments/57073.json) · [Browse the source](src/)
+**[View the 29 deployed contracts](deployments/README.md)** · [Addresses in JSON](deployments/57073.json) · [Browse the source](src/)
 
 ## How Krakt works
 

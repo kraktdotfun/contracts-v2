@@ -20,8 +20,6 @@ Krakt V2 is live on Ink mainnet. Use the [deployment list](../deployments/README
 | Community takeover | `community/KraktTakeover` | Holders of a simple coin vote in a new manager |
 | Fee module of simple coins | `community/KraktCommunityRewards` | `KraktRewards` that a takeover can give a new manager |
 | Projects | `project/KraktProjectModule` | The same, plus the three tools below |
-| Collections | `nft/KraktDropFactory` | Sells NFTs that have no coin |
-| NFT market | `nft/KraktNftMarket` | People sell NFTs to each other, in ETH or any token, make offers and buy several at once |
 
 ## Launch types
 
@@ -31,25 +29,11 @@ Krakt V2 is live on Ink mainnet. Use the [deployment list](../deployments/README
 | --- | --- | --- | --- |
 | `KRAKT_TYPE_MEMECOIN` | 0% to 1% | `KraktRewards.Config` | on |
 | `KRAKT_TYPE_PROJECT` | 0% to 3% | `KraktProjectModule.ProjectConfig` | on |
-| `KRAKT_TYPE_DUAL_NFT` | 0.01% to 3% | `ProjectConfig` with [Dual settings](DUAL.md) | on |
-| `KRAKT_TYPE_COIN_NFT` | 0% to 3% | `ProjectConfig` with `nfts` filled in | on |
-| `KRAKT_TYPE_404` | 0% to 3% | as above. Has its own fee module and token deployer | on |
 | `KRAKT_TYPE_UNIFIED` | 0% to 3% | `KraktRewards.Config` | on |
 
-The id is `keccak256` of the name. `moduleConfig` is empty at a 0% fee, except for a coin with NFTs. Krakt's own fee comes on top, see below.
+The id is `keccak256` of the name. `moduleConfig` is empty at a 0% fee. Krakt's own fee comes on top, see below.
 
-A deployment without `--nfts` omits the NFT types. With that option every launch type and the independent drop factory are open to everyone. On Krakt's website, Dual is the default for new coin-backed NFT launches. Existing assets retain their original contracts.
-
-| Launch | How |
-| --- | --- |
-| Dual Activation | Choose Equal (default), Rarity or Commitment at launch. Optional ERC-2981 royalties are fixed at 0–10% for both editions, off by default. Reveal the art and both weights, then choose backed, permanent or a 98% return. See [Dual Activation](DUAL.md). |
-| Coin + NFT, Hybrid | `Rules.undoAllowed = true` |
-| Krakt 404 | type `404`: wallets also show a sealed card for every full `coinsPerNft` they hold. `keep` turns cards into NFTs |
-| Permanent | `Rules.burnCoins = true` |
-| Backed, Revenue | any of the above with `toolShares[2]` above zero |
-| Stock rewards | Choose an approved tokenized stock as the quote for an enabled NFT mode. The app requires the `NFT_STOCKS` switch as well. NFT rewards are paid in the quote token. |
-| Collection | `KraktDropFactory.launch`: fixed price, free, early access list |
-| Random packs | the same with `packSize` above 1. **Off** until the owner allows packs |
+Every launch type is open to everyone.
 
 ## Krakt's fee
 
@@ -78,13 +62,9 @@ from 0% to 1% with `setPlatformFeeBps`. The following rules describe the Hook ra
 - A coin can launch at 0% with a limit above it. It then needs its fee settings (`moduleConfig`) at launch. With a limit of 0 it gets no
   fee module and can never have a fee.
 
-NFT sales without a coin use the same number, also when they are already open. Krakt's part of each payment is fixed when the creator
-earns it: at the purchase in a fixed sale, at the delivery of the NFTs in a random sale. A later change does not touch money that waits
-for `withdraw`. `KraktDrop.platformFees` is Krakt's part of `earned`. A refund pays no fee.
-
 ## Community takeover
 
-Holders of a simple coin can replace its manager. Projects and coins with NFTs have no takeover.
+Holders of a simple coin can replace its manager. Projects have no takeover.
 The times and turnout below are defaults. Read the current `KraktTakeover` rules and the terms recorded for each proposal.
 See [owner controls](OWNER-CONTROLS.md) for the allowed ranges and how updates affect existing proposals.
 
@@ -102,15 +82,11 @@ earned fees or anyone's coins. Coins in a vote earn no holder rewards. A proposa
 manager cannot give up management or hand the fee to holders for good. A coin without a manager has nothing to vote on. The module
 address is fixed at launch, so coins launched before this contract existed can never use it.
 
-## Reading factory wiring and NFT listings
+## Reading factory wiring
 
 Use the SDK's `LaunchFactoryAbi` for V2 `wiring()`. It returns the market, registry, curves and pool manager. Use `LaunchFactoryV1WiringAbi` for the V1 getter when reading all five fields, including the token deployer.
 
-Use `list` for a fixed-price listing with `listingNonce(id)`, including Krakt collections and both Dual editions. The seller approves the market for that ID and then lists it. A transfer, burn or approval change invalidates that listing. Even approving the same market again requires a fresh listing. Check `isOpen` before showing a price as available. The stored listing alone does not establish that it is still valid. Owners of plain ERC-721 tokens can accept offers with individual approval.
-
-For an ERC-721 collection without the listing nonce interface, approve the marketplace for the individual token and explicitly call `listEscrowed`. This transfers the NFT to a separate escrow until sale or cancellation. Never send an NFT directly to escrow. Check `isEscrowed` and the recorded seller. The seller can always call `unlist`, and anyone can call `reclaimExpired` after expiry to return the token to that seller. Both exits and offer cancellation stay open during a marketplace pause. A pause stops listings, offers, purchases and offer acceptance. Existing orders can resume if they remain valid.
-
-## The three project tools
+## The two project tools
 
 `toolShares` says how much of the payout part of the creator fee each one gets, in basis points. Wallet shares and tool shares
 together make 10,000.
@@ -119,11 +95,12 @@ together make 10,000.
 | --- | --- | --- | --- |
 | 0 | `KraktBuyback` | Buys the coin and burns it | Automatic, inside trades |
 | 1 | `KraktAutoLiquidity` | Adds liquidity that can never leave | Automatic, inside trades |
-| 2 | `KraktCoinNft` | Pays holders of the market's own NFTs over 7 days | Funded and started automatically inside trades, anyone can trigger a claim |
+
+The third `toolShares` entry stays zero.
 
 ## What is automatic and what is not
 
-Project modules automatically collect fees, pay wallets and holders, perform project buybacks and burns, add liquidity and fund NFT holder rewards.
+Project modules automatically collect fees, pay wallets and holders, perform project buybacks and burns, and add liquidity.
 
 Needs a person:
 
@@ -194,56 +171,11 @@ The Hook records the platform fee in its quote asset. KraktSwap deposits fees on
 
 Use the reward entrypoints to attach the API proof. Ordinary calls still work. Without proof the default split is 70% treasury and 30% burn budget. Native fee claims are immediate. WETH unwraps one for one. For KRAKT the vault reserves the burn share directly and sells the rest through V1. Other tokens enter ETH conversion batches in full. Only actual ETH proceeds are claimable through `claimConverted`. The conversion operator calls the `KraktBurner` proxy to buy and burn KRAKT with the ETH budget. The factory owner can upgrade the burner logic and the vault owner can withdraw funded ETH to the current treasury. See [owner controls](OWNER-CONTROLS.md). See [fee processing](FEE-CONVERSION.md) for the controls and accounting.
 
-After the separate Ink cutover, V1 trades routed through KraktSwap support the same reward proof, ETH claim and burn allocation. Check `v1RewardsActive()` on the converter first. Original V1 router trades have no V2 proof. Outstanding V1 balances assigned to this vault enter the treasury and burn split via `collectV1(quote)` or a later eligible hop. Original V1 creditors retain their claims. See [V1 collection and attribution](FEE-CONVERSION.md#bringing-v1-revenue-into-the-same-vault).
+V1 trades routed through KraktSwap support the same reward proof, ETH claim and burn allocation. This is active on Ink. Check `v1RewardsActive()` on the converter for its current state. Original V1 router trades have no V2 proof. Outstanding V1 balances assigned to this vault enter the treasury and burn split via `collectV1(quote)` or a later eligible hop. Original V1 creditors retain their claims. See [V1 collection and attribution](FEE-CONVERSION.md#bringing-v1-revenue-into-the-same-vault).
 
-Project creator fees, project buybacks and holder payouts remain independent. Standalone NFT drops pay their platform fee into the vault with `depositFee`, which divides it like a trade without proof.
+Project creator fees, project buybacks and holder payouts remain independent.
 
 See [fee distribution and emergency routing](FEE-CONVERSION.md) for integration details.
-
-## Legacy coins with NFTs
-
-- **Coins behind an NFT are burned or can come back**: exactly one of `burnCoins` and `undoAllowed` is set. Both, or neither, is refused.
-- **A type with NFTs always has them.** `COIN_NFT` and `KRAKT_404` need the NFT settings in the module config, also with no creator fee, and
-  every other type refuses them.
-- **Delivery never needs the pair coin.** If its balance cannot be read, the NFTs are still handed over, and the rewards that arrived
-  meanwhile are counted with the next `sync`, once.
-- **Rounding.** NFT rewards round down: at most one base unit for each payment, plus one for each payout period. That dust stays in the
-  contract. Nobody can take it, and it is never owed to two people.
-- **Cards of a Krakt 404 coin** (`Krakt404Cards`) are bound to their wallet, and each says so with `Locked` (ERC-5192). Contracts have none, and
-  neither has the box of a locked first buy: its cards appear when the coins are released to the creator.
-
-## Hidden art
-
-Any NFT launch can hide its art until a date. Set `artHash` and `revealAt` in `KraktCollection.Settings`, and let `baseURI` point to a
-folder where every file shows the cover. Leave both at zero for open art.
-
-- `artHash` is `keccak256(abi.encode(realBaseURI, salt))`. It is fixed at launch, so only that one address can ever be opened, by the
-  creator or anyone else.
-- **It fixes the address, not what is behind it.** The art itself is fixed only when the address names its own content: `realBaseURI` has
-  to be an `ipfs://<folder CID>/`, and the `image` in every file an `ipfs://<CID>/...` too. A folder on a website, or a picture
-  linked from one, can be swapped before and after the date. The contract cannot check this. Art made with Krakt is always built this way.
-- To check an opened collection: take `baseURI` from `ArtRevealed` and the salt from the input of the `reveal` call, and compare
-  `artHashOf(baseURI, salt)` with the `artHash` of the launch. Then read the files by their CID.
-- IPFS shows that content was not changed, not that it is still there. Work out the folder's CID and keep the files before the launch, and pin
-  the folder in more than one place from the date on. If nobody keeps it, the NFTs stay but their pictures do not load.
-- From `revealAt` on, anyone can call `reveal(realBaseURI, salt)` once. Krakt's server does it by itself on the date.
-- Rarity levels are public on chain, so hidden art cannot have them: every NFT earns the same.
-- Keep the real folder and the salt private until the date. Whoever loses both can never open the art.
-
-## Random numbers
-
-Coin NFTs and random sales use Pyth Entropy. Ask the contract for the price (`orderFee`), send exactly that
-in ETH with the call, and the result arrives a few seconds later in its own transaction. Show the order as waiting until the `Drawn`
-or `NftGiven` event.
-
-- **Orders are served in the order they were placed.** A number that arrives early waits for the orders before it, so nobody can
-  change a result by choosing who is served first. If several wait and one call cannot carry them all, anyone can call `deliver()`.
-- **An NFT that is turned back while orders are open** joins the pool again only after they are done.
-- **No answer within a day**: anyone can call `callOff`. The buyer gets everything back except the price of the random number. In a
-  random sale the buyer's own call pays at once, and after someone else's call the buyer collects with `claimRefund`. Orders behind it
-  that already have their number then draw from a pool without it, so their NFTs can differ from what they would have been.
-
-`KraktCoinNft.undo(id, to)` sends the coins and the collected fees to `to`. If the pair coin cannot be moved, such as a frozen token, `undoWithoutFees(id, to)` still returns the coins and leaves the fees to the other NFTs.
 
 ## Signed orders
 

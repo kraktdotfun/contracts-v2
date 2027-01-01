@@ -11,12 +11,12 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - uses: foundry-rs/foundry-toolchain@v1
@@ -27,6 +27,31 @@ jobs:
       - run: node script/check-abi.mjs --strict
       - run: node release/verify-release.mjs
       - name: Offline plan checker tests
-        run: node --test script/check-dual-plan.test.mjs
-      - name: Local Solidity tests
-        run: forge test --no-match-path '*fork*'
+        run: node --test script/check-plan.test.mjs
+
+  # Compiling every test at once needs more memory than the runner has, so each group builds only its own files.
+  test:
+    name: tests (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {group: attack, path: "test/suite/attack/*"}
+          - {group: fees, path: "test/suite/fees/*"}
+          - {group: fuzz, path: "test/suite/fuzz/*"}
+          - {group: launch, path: "test/suite/launch/*"}
+          - {group: module, path: "test/suite/module/*"}
+          - {group: swap, path: "test/suite/swap/*"}
+          - {group: token, path: "test/suite/{token,project,community}/*"}
+          - {group: general, path: "test/suite/{lens/*,market/*,GasJobs.t.sol,GasReferrals.t.sol,SecondVersion.t.sol,Smoke.t.sol}"}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.7.1
+      - run: bash script/install-deps.sh
+      - run: forge test --use 0.8.26 --match-path '${{ matrix.path }}' --no-match-path '*fork*'

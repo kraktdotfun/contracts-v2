@@ -2,7 +2,7 @@
 
 ## Where the money goes
 
-The V2 Hook takes its live platform rate on the market quote. KraktSwap has its own outside rate. Each starts at 100 basis points and can be set independently from 0 to 100. It skips its extra fee on paths through a recognized Krakt Hook. V1 markets retain their original fee rates. After the separately authorized Ink cutover, their platform revenue enters this same V2 vault. Standalone NFT drops pay their platform fee into the same vault with `depositFee`. It belongs to no signed order, so the inviter and creator parts go to treasury and the buyback gets its 30%. The drop factory's owner can choose another receiver with `setTreasury`, which then keeps the whole fee. Project fees, holder distributions and market-specific buybacks remain separate.
+The V2 Hook takes its live platform rate on the market quote. KraktSwap has its own outside rate. Each starts at 100 basis points and can be set independently from 0 to 100. It skips its extra fee on paths through a recognized Krakt Hook. V1 markets retain their original fee rates. On Ink, their platform revenue now enters this same V2 vault. Project fees, holder distributions and market-specific buybacks remain separate.
 
 Both V2 trading routes settle in KraktFeeVault. The Hook backs its credits with PoolManager claims. External paths deposit the actual received input or output fee in the vault. A mixed order can create credits from both sources. No beneficiary must accept a payment during the swap.
 
@@ -21,9 +21,9 @@ Each non-treasury share rounds down in base units. Treasury receives the remaind
 
 The V1 Hook still records platform fees in its original ledger. The V2 deployment only reads the historical contracts. The Ink ledger, Hook, PoolManager, adapter and market core are pinned in `src/fees/InkV1.sol`. There is no new fee splitter, intermediate treasury or operator withdrawal key.
 
-**Before activation**, a V1 trade through KraktSwap continues paying its existing V1 beneficiaries. A V2 proof cannot create rewards against those funds. Keep the app from promising V1 rewards until `KraktFeeConverter.v1RewardsActive()` is true.
+**V1 routing is active on Ink.** `KraktFeeConverter.v1RewardsActive()` returns true while it is on. If the V1 owner turns it off, a V1 trade through KraktSwap pays the V1 beneficiaries and a V2 proof creates no rewards against those funds. Read the value before promising V1 rewards.
 
-**Activation is a later V1 owner decision.** The V1 ledger's `referralShareBps()` must be zero and its `treasury()` must identify the verified V2 **fee vault**. Use the vault address here, distinct from the beneficiary returned by V2's `treasury()`. Existing V1 treasury and referral credits remain owed to their original addresses. Project fees and holder payouts stay with their markets. V1 needs no new trusted router for this attribution.
+**The V1 owner controls this route.** The V1 ledger's `referralShareBps()` must be zero and its `treasury()` must identify the verified V2 **fee vault**. Use the vault address here, distinct from the beneficiary returned by V2's `treasury()`. Existing V1 treasury and referral credits remain owed to their original addresses. Project fees and holder payouts stay with their markets. V1 needs no new trusted router for this attribution.
 
 | Source after activation | When V2 allocates | Reward treatment |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ For every 100 KRAKT of platform fees entering V2 at the default shares, the vaul
 
 The user trade only reserves the burn. Anyone may call `burnKraktFees()` outside the swap. An executing KRAKT sale also clears the entire outstanding reserve, including units from more recent trades. Burning uses the token's `burn` function and verifies both balance and supply changes. A failed sale rolls back any burn in that transaction. The separate burn call is available even when sales are paused.
 
-KRAKT sales use exactly one direct V1 KRAKT to native ETH hop. The V1 Hook collects its normal fees. After cutover those fees enter the unsigned collection path. V2 credits only the ETH actually received. Deploying V2 neither reconfigures V1 nor collects old V1 balances.
+KRAKT sales use exactly one direct V1 KRAKT to native ETH hop. The V1 Hook collects its normal fees. Those fees enter the unsigned collection path. V2 credits only the ETH actually received.
 
 No trade waits for a conversion. A selected batch can be sold in full or in slices. Only realized ETH is claimable. For each beneficiary the on-chain calculation uses full-precision multiplication and division.
 
@@ -150,4 +150,4 @@ Read `nextBuyAt()` for the first eligible timestamp and `suggestedBuy()` for the
 - `setAttributionSigner(address(0))` disables new signed credits and invalidates outstanding signatures. Use a fresh independent key to resume. A compromised signer can misassign future referral and creator shares on orders carrying its signatures. It cannot set amounts or redirect accrued claims.
 - `setShares(treasury, referral, creator, buyback)` takes basis points adding to 10,000. Every change invalidates older proofs. The launch values are 5000, 1000, 1000 and 3000.
 - `routeAllToTreasury()` routes 100% of future platform fees entering the vault to treasury. Existing claims, KRAKT burn reserves and prior buyback funds keep their destinations.
-- `setTreasury` changes the future vault beneficiary. The standalone drop receiver has separate administration. KraktSwap's `setFeeTo` can bypass the vault for outside fees. Zero disables the additional router charge. Restore the vault address to resume allocation. V2 Hook legs still use the vault. Changing the Hook rate affects all V2 markets. The independent KraktSwap setting applies to outside paths. Read `feeBps()` for its effective rate.
+- `setTreasury` changes the future vault beneficiary. KraktSwap's `setFeeTo` can bypass the vault for outside fees. Zero disables the additional router charge. Restore the vault address to resume allocation. V2 Hook legs still use the vault. Changing the Hook rate affects all V2 markets. The independent KraktSwap setting applies to outside paths. Read `feeBps()` for its effective rate.

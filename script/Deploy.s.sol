@@ -37,17 +37,9 @@ import {ISignatureTransfer, KraktOrders} from "../src/market/KraktOrders.sol";
 import {ISignedTransfer, KraktSwap} from "../src/market/KraktSwap.sol";
 import {KraktCommunityRewards} from "../src/community/KraktCommunityRewards.sol";
 import {KraktTakeover} from "../src/community/KraktTakeover.sol";
-import {KraktDualNft} from "../src/nft/KraktDualNft.sol";
-import {KraktDualProjectModule} from "../src/nft/KraktDualProjectModule.sol";
-import {KraktCoinNft} from "../src/nft/KraktCoinNft.sol";
-import {Krakt404Nft} from "../src/nft/Krakt404Nft.sol";
-import {KraktDropFactory} from "../src/nft/KraktDropFactory.sol";
-import {KraktNftMarket} from "../src/nft/KraktNftMarket.sol";
-import {IEntropy} from "../src/project/EntropyUser.sol";
 import {KraktAutoLiquidity} from "../src/project/KraktAutoLiquidity.sol";
 import {KraktBuyback} from "../src/project/KraktBuyback.sol";
 import {KraktProjectModule} from "../src/project/KraktProjectModule.sol";
-import {Krakt404Deployer} from "../src/tokens/Krakt404Deployer.sol";
 import {KraktTokenDeployer} from "../src/tokens/TokenDeployers.sol";
 
 /// @title Deploy
@@ -158,12 +150,6 @@ contract Deploy is Script {
 
         /// @notice Seconds allowed for the initial social claim.
         uint64 socialClaimWindow;
-
-        /// @notice Pyth Entropy v2 contract, or zero on a chain without it. Coins with NFTs and random sales need it.
-        address entropy;
-
-        /// @notice Include collection, marketplace and NFT-backed launch contracts when true.
-        bool nfts;
     }
 
     /// @dev References used to configure the system and build the address manifest.
@@ -216,26 +202,8 @@ contract Deploy is Script {
         /// @notice Shared implementation of the fee module of Project launches.
         KraktProjectModule projectModule;
 
-        /// @notice Project module configured with the Coin + NFT controller.
-        KraktProjectModule nftModule;
-
-        /// @notice Project tool implementations in buyback, liquidity and NFT order.
+        /// @notice Project tool implementations in buyback and liquidity order. The third slot stays empty.
         address[3] projectTools;
-
-        /// @notice Deployer of Krakt 404 coins and their sealed cards.
-        Krakt404Deployer tokens404;
-
-        /// @notice Project module configured with the Krakt 404 controller.
-        KraktProjectModule module404;
-
-        /// @notice The Dual project implementation, with its own NFT controller.
-        KraktDualProjectModule dualModule;
-
-        /// @notice Launches collections without a coin.
-        KraktDropFactory dropFactory;
-
-        /// @notice Secondary market for listings and offers.
-        KraktNftMarket nftMarket;
 
         /// @notice Signed order executor, or zero when Permit2 is unavailable.
         KraktOrders orders;
@@ -308,8 +276,6 @@ contract Deploy is Script {
         require(config.usdAsset.code.length != 0, "USD_ASSET has no code on this chain");
         require(config.wrappedNative == address(0) || config.wrappedNative.code.length != 0, "WRAPPED_NATIVE has no code on this chain");
         require(config.v3Factory == address(0) || config.v3Factory.code.length != 0, "V3_FACTORY has no code on this chain");
-        require(!config.nfts || config.entropy != address(0), "NFT deployment requires ENTROPY");
-        require(config.entropy == address(0) || config.entropy.code.length != 0, "ENTROPY has no code on this chain");
         // Hook permissions depend on the CREATE2 deployer used to derive the address.
         require(CREATE2_FACTORY.code.length != 0, "the CREATE2 deployer has no code on this chain");
         if (block.chainid == 57073) {
@@ -325,7 +291,6 @@ contract Deploy is Script {
             for (uint256 i; i < bridges.length; ++i) {
                 require(bridges[i].code.length != 0, "missing Ink fee bridge");
             }
-            require(config.entropy == 0xD458261E832415CFd3BAE5E416FdF3230ce6F134, "wrong Ink Entropy");
             require(config.usdAsset == 0x2D270e6886d130D724215A266106e6832161EAEd, "wrong Ink USDC");
             require(
                 config.wrappedNative == 0x4200000000000000000000000000000000000006 && config.wrappedNative.code.length != 0,
@@ -403,8 +368,6 @@ contract Deploy is Script {
         uint256 window = vm.envOr("SOCIAL_CLAIM_WINDOW", uint256(3 days));
         require(window >= 1 hours && window <= 365 days, "social claim window out of bounds");
         config.socialClaimWindow = uint64(window);
-        config.entropy = vm.envOr("ENTROPY", address(0));
-        config.nfts = vm.envOr("DEPLOY_NFTS", false);
     }
 
     /// @dev Decode parallel lists of venue addresses, pool kinds and fees in millionths.
@@ -427,7 +390,7 @@ contract Deploy is Script {
     /// @param config Validated protocol and chain parameters.
     /// @param operator Initial owner of the contracts, distinct from the fee conversion operator.
     /// @param create2Deployer Factory used to derive the permission-encoded hook address.
-    /// @return d Deployed addresses, including any optional NFT and order contracts.
+    /// @return d Deployed addresses, including the optional order contract.
     function _deployAll(ProtocolConfig memory config, address operator, address create2Deployer)
         internal
         virtual
@@ -475,7 +438,6 @@ contract Deploy is Script {
             );
 
         _registerTypes(config, d);
-        if (config.nfts) _deployNfts(config, d, operator);
         if (PERMIT2.code.length != 0) {
             d.orders = new KraktOrders(IPoolManager(config.poolManager), ISignatureTransfer(PERMIT2), d.marketCore);
             d.hook.setTrustedRouter(address(d.orders), true);
@@ -491,9 +453,8 @@ contract Deploy is Script {
         require(!d.factory.launchesPaused(), "launches must be open");
     }
 
-    /// @dev Enable public coin and social launches, plus drops and packs when the drop factory exists.
+    /// @dev Enable public coin and social launches.
     function _openLaunches(Deployment memory d) private {
-        if (address(d.dropFactory) != address(0)) d.dropFactory.setSettings(false, true);
         d.factory.setSocialLaunchEnabled(true);
         d.factory.setLaunchesPaused(false);
     }
@@ -713,7 +674,7 @@ contract Deploy is Script {
         require(address(hook) == expected, "hook address mismatch");
     }
 
-    /// @dev Configure the adapter and quote policy before registering the three base launch types.
+    /// @dev Configure the adapter and quote policy before registering the three launch types.
     function _registerTypes(ProtocolConfig memory config, Deployment memory d) private {
         d.takeover = new KraktTakeover(d.marketCore, d.creatorLock, TAKEOVER_VOTING, TAKEOVER_EXECUTION, TAKEOVER_COOLDOWN);
         d.marketModule = new KraktCommunityRewards(
@@ -737,48 +698,14 @@ contract Deploy is Script {
         _registerType(d, TypeIds.PROJECT, address(d.projectModule), PROJECT_FEES_0_TO_3);
     }
 
-    /// @dev Configure the NFT launch modules, 404 deployer, drop factory and secondary marketplace.
-    function _deployNfts(ProtocolConfig memory config, Deployment memory d, address operator) private {
-        d.projectTools[2] = address(new KraktCoinNft(d.marketCore, IEntropy(config.entropy)));
-        d.nftModule = _newProjectModule(config, d, d.projectTools);
-        address[3] memory with404 = [d.projectTools[0], d.projectTools[1], address(new Krakt404Nft(d.marketCore, IEntropy(config.entropy)))];
-        d.module404 = _newProjectModule(config, d, with404);
-        d.dualModule = new KraktDualProjectModule(
-            d.marketCore,
-            address(d.hook),
-            address(d.ledger),
-            d.adapter,
-            config.socialVerifier,
-            config.socialClaimWindow,
-            d.factory,
-            [d.projectTools[0], d.projectTools[1], address(new KraktDualNft(d.marketCore, IEntropy(config.entropy)))]
-        );
-        d.tokens404 = new Krakt404Deployer(
-            d.marketCore,
-            address(d.factory),
-            address(d.adapter),
-            config.poolManager,
-            address(d.hook),
-            address(d.ledger),
-            address(d.router),
-            d.creatorLock
-        );
-        d.dropFactory = new KraktDropFactory(operator, d.ledger, IHookFee(address(d.hook)), IEntropy(config.entropy));
-        d.nftMarket = new KraktNftMarket(operator, d.ledger, config.wrappedNative);
-        // Dual requires a positive project fee.
-        _registerType(d, TypeIds.DUAL_NFT, address(d.dualModule), 0x0E);
-        _registerType(d, TypeIds.COIN_NFT, address(d.nftModule), PROJECT_FEES_0_TO_3);
-        _registerType(d, TypeIds.KRAKT_404, address(d.module404), PROJECT_FEES_0_TO_3);
-    }
-
-    /// @dev Initialize the project buyback and liquidity tools. The base project type leaves the NFT slot empty.
+    /// @dev Initialize the project buyback and liquidity tools. The third tool slot stays empty.
     function _deployProjectModule(ProtocolConfig memory config, Deployment memory d) private {
         d.projectTools =
             [address(new KraktBuyback(d.marketCore, d.adapter)), address(new KraktAutoLiquidity(d.marketCore, d.adapter)), address(0)];
         d.projectModule = _newProjectModule(config, d, d.projectTools);
     }
 
-    /// @dev Use the same hook, vault, social verifier and claim window for both project variants.
+    /// @dev Bind the project module to the hook, vault, social verifier and claim window.
     function _newProjectModule(ProtocolConfig memory config, Deployment memory d, address[3] memory tools)
         private
         returns (KraktProjectModule)
@@ -800,7 +727,7 @@ contract Deploy is Script {
                     d.registry.TOKEN_UNIFIED(),
                     false,
                     true,
-                    typeId == TypeIds.KRAKT_404 ? address(d.tokens404) : address(d.marketTokens)
+                    address(d.marketTokens)
                 )
             );
     }
@@ -808,19 +735,18 @@ contract Deploy is Script {
     /// @dev Offers every owned contract to `owner` and checks each offer. The deployer stays the owner of a contract
     /// until `owner` calls `acceptOwnership` on it.
     function _handOver(address owner, address operator, Deployment memory d) private {
-        Ownable2Step[10] memory owned = _owned(d);
+        Ownable2Step[8] memory owned = _owned(d);
         for (uint256 i; i < owned.length; ++i) {
-            if (address(owned[i]) == address(0)) continue;
             require(owned[i].owner() == operator, "contract not held by the deployer");
             owned[i].transferOwnership(owner);
             require(owned[i].pendingOwner() == owner, "ownership offer failed");
         }
     }
 
-    /// @dev Enumerate the two-step ownership transfers. Empty NFT slots are skipped during handover.
+    /// @dev Enumerate the two-step ownership transfers.
     /// @param d Configured deployment.
     /// @return Owned contracts in handover order.
-    function _owned(Deployment memory d) internal pure returns (Ownable2Step[10] memory) {
+    function _owned(Deployment memory d) internal pure returns (Ownable2Step[8] memory) {
         return [
             Ownable2Step(address(d.factory)),
             Ownable2Step(address(d.marketCore)),
@@ -829,8 +755,6 @@ contract Deploy is Script {
             Ownable2Step(address(d.hook)),
             Ownable2Step(address(d.referrals)),
             Ownable2Step(address(d.ledger)),
-            Ownable2Step(address(d.dropFactory)),
-            Ownable2Step(address(d.nftMarket)),
             Ownable2Step(address(d.swap))
         ];
     }
@@ -857,12 +781,6 @@ contract Deploy is Script {
             lines,
             _line("MARKET_MODULE", address(d.marketModule), ""),
             _line("PROJECT_MODULE", address(d.projectModule), ""),
-            _line("NFT_MODULE", address(d.nftModule), ""),
-            _line("DUAL_MODULE", address(d.dualModule), ""),
-            _line("MODULE_404", address(d.module404), ""),
-            _line("TOKEN_DEPLOYER_404", address(d.tokens404), ""),
-            _line("DROP_FACTORY", address(d.dropFactory), ""),
-            _line("NFT_MARKET", address(d.nftMarket), ""),
             _line("KRAKT_ORDERS", address(d.orders), ""),
             _line("TAKEOVER", address(d.takeover), ""),
             _line("KRAKT_SWAP", address(d.swap), ""),

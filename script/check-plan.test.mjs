@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {checkFeeDeployment, checkFeeProxy, checkBurner, checkConverter, checkFeePools, checkFeeRoles, checkInkLimits, feePoolsCall, inkFeePools, nameProxyCall} from "./check-dual-plan.mjs";
+import {checkFeeDeployment, checkFeeProxy, checkBurner, checkConverter, checkFeePools, checkFeeRoles, checkInkLimits, feePoolsCall, inkFeePools, nameProxyCall} from "./check-plan.mjs";
 
 const address = i => "0x" + i.toString(16).padStart(40, "0");
 const encode = args => args.map(a => a.slice(2).padStart(64, "0")).join("");

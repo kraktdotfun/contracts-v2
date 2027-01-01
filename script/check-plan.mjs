@@ -1,5 +1,5 @@
 // Offline review of an unsigned Foundry deployment plan. No RPC, signing or writes.
-// node script/check-dual-plan.mjs <path to the dry-run run-latest.json> [--coins-only]
+// node script/check-plan.mjs <path to the dry-run run-latest.json>
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
@@ -20,8 +20,6 @@ const inkVenues = [
     "0x8faacd578f247650db8e8d6dea8d4cf0eeee5277,2,0",
 ];
 const weth = "0x4200000000000000000000000000000000000006";
-const dual = "0x74e03e9ad1ff837678c6a00cb4dc604cd8ac67889c0b019a0053fa8e8aa22aee";
-const inkEntropy = "0xd458261e832415cfd3bae5e416fdf3230ce6f134";
 const lower = (value) => String(value).toLowerCase();
 const address = (value) => {
     assert.match(lower(value), /^0x[0-9a-f]{40}$/);
@@ -208,7 +206,7 @@ export function checkFeeRoles(ledger, tx, {deployer, owner, socialVerifier, laun
     return {treasury, attributionSigner, conversionOperator, socialVerifier, deployer, owner};
 }
 
-export function checkPlan(plan, coinsOnly = false) {
+export function checkPlan(plan) {
     assert.equal(Number(plan.chain), 57073, "wrong chain");
     assert.equal(plan.receipts?.length, 0, "expected a dry run");
     const transactions = plan.transactions.map(nameProxyCall);
@@ -246,11 +244,10 @@ export function checkPlan(plan, coinsOnly = false) {
     assert.deepEqual(launch.arguments.map(address), [governor, market, poolManager, referrals, lock, adapter], "wrong launch router wiring");
     const tokenWiring = [governor, adapter, poolManager, hook, vault, launchRouter];
     assert.deepEqual(exactlyOne("KraktTokenDeployer").arguments.map(address), tokenWiring, "wrong token deployer wiring");
-    if (!coinsOnly) assert.deepEqual(exactlyOne("Krakt404Deployer").arguments.map(address), [market, ...tokenWiring, lock], "wrong 404 deployer wiring");
     assert.deepEqual(exactlyOne("KraktLens").arguments.map(address), [market, vault, referrals], "wrong market lens wiring");
     assert.deepEqual(exactlyOne("KraktProfileLens").arguments.map(address), [market, vault, lock], "wrong profile lens wiring");
     assert.equal(address(quoter.arguments[0]), swap, "quoter mismatch");
-    for (const module of [...created("KraktCommunityRewards"), ...created("KraktProjectModule"), ...created("KraktDualProjectModule")]) {
+    for (const module of [...created("KraktCommunityRewards"), ...created("KraktProjectModule")]) {
         assert.deepEqual(module.arguments.slice(0, 5).map(address), [market, hook, vault, adapter, socialVerifier], "wrong module wiring");
     }
     const fees = calls("configureFees");
@@ -291,14 +288,6 @@ export function checkPlan(plan, coinsOnly = false) {
         [swap, ["setVenue(address,uint8,uint24)", "setChargesPlatformFee(address,bool)", bridge, feeHook, wrapper, transfer]],
         [hook, ["configure(address,address)", "setTrustedRouter(address,bool)", transfer]],
     ]);
-    if (!coinsOnly) {
-        const drop = exactlyOne("KraktDropFactory");
-        assert.deepEqual(drop.arguments.map(address), [deployer, vault, hook, inkEntropy], "wrong drop fee vault or wiring");
-        allowed.set(address(drop.contractAddress), ["setSettings(bool,bool)", transfer]);
-        const nftMarket = exactlyOne("KraktNftMarket");
-        assert.deepEqual(nftMarket.arguments.map(address), [deployer, vault, address("0x4200000000000000000000000000000000000006")], "wrong NFT market vault or WETH");
-        allowed.set(address(nftMarket.contractAddress), [transfer]);
-    }
     for (const tx of transactions) {
         assert.equal(address(tx.transaction.from), deployer, "unexpected deployment sender");
         assert.notEqual(tx.contractName, "KraktFeeSplit", "obsolete splitter deployment");
@@ -345,14 +334,8 @@ export function checkPlan(plan, coinsOnly = false) {
     assert(transactions.slice(opened + 1).every(t => lower(t.function).startsWith("transferownership(")), "launches open before the deployment is complete");
     assert.deepEqual(calls("setSocialLaunchEnabled").map(t => [address(t.contractAddress), ...t.arguments]),
         [[address(factory.contractAddress), "true"]], "social launches must be open");
-    const drops = calls("setSettings").filter(t => t.contractName === "KraktDropFactory");
-    assert.equal(drops.length, coinsOnly ? 0 : 1, "unexpected drop settings");
-    if (!coinsOnly) {
-        checkCall(drops[0], address(exactlyOne("KraktDropFactory").contractAddress), "setSettings(bool,bool)");
-        assert.deepEqual(drops[0].arguments, ["false", "true"], "drops and packs must be open");
-    }
     const rows = calls("setTokenType");
-    assert.equal(rows.length, coinsOnly ? 3 : 6);
+    assert.equal(rows.length, 3, "expected three launch types");
     // Check the raw setTokenType(bytes32,(address,uint16,uint8,uint8,bool,bool,address))
     // calls as well. A stale decoded label must never hide a different key or flag.
     const typeSelector = "0x5a2420ed";
@@ -374,40 +357,18 @@ export function checkPlan(plan, coinsOnly = false) {
     }
     const types = new Map(rows.map(t => [lower(t.arguments[0]), lower(t.arguments[1]).slice(1, -1).split(/,\s*/)]));
     assert.equal(types.size, rows.length, "duplicate type registration");
-    // Require the exact base keys in both profiles. A replacement can keep the count unchanged.
+    // Require the exact keys. A replacement can keep the count unchanged.
     const baseTypes = [
         "0x72da6bfc1a83faef7cccde0ed449e023dc7b25f0ed855505a6a331fa6870fc67", // Unified
         "0x01eb47bb2e2d5e48a94c59a5fd9b852e087bcc320e75dd7480fdfdab9bb915d7", // Memecoin
         "0xe2ec318d382fb92c9ca630d6da0c0a6f5fe42df6f2d1a58dcf61bd462ec749e9", // Project
     ];
     for (const id of baseTypes) assert(types.has(id), "missing base launch type");
-    const nftRoles = ["KraktDualNft", "KraktDualProjectModule", "KraktDropFactory", "KraktNftMarket", "Krakt404Deployer", "Krakt404Nft", "KraktCoinNft"];
-    if (coinsOnly) {
-        for (const role of nftRoles) assert.equal(created(role).length, 0, "unexpected " + role);
-        assert(!types.has(dual), "unexpected Dual registration");
-    } else {
-        for (const role of nftRoles) exactlyOne(role);
-        const controller = exactlyOne("KraktDualNft");
-        const module = exactlyOne("KraktDualProjectModule");
-        const hooks = lower(module.arguments.at(-1)).slice(1, -1).split(/,\s*/);
-        assert.equal(address(controller.arguments[1]), inkEntropy, "wrong Entropy address");
-        assert.equal(address(controller.arguments[0]), address(exactlyOne("KraktMarket").contractAddress));
-        assert.equal(address(hooks[2]), address(controller.contractAddress));
-        assert.deepEqual(types.get(dual), [
-            address(module.contractAddress), "100", "14", "4", "false", "true", address(exactlyOne("KraktTokenDeployer").contractAddress)
-        ], "incorrect Dual module, fees, access or deployer");
-        const otherNfts = [
-            "0x9312196025c58a0e76ec7ac0e5804a66a8985350032ab666368571a3a3c95660",
-            "0x6880e989f848aa31a1abcff3dea04b1b11dec9ff10df9fcad196e3ca862fa6bf",
-        ];
-        for (const id of otherNfts) assert(types.has(id), "missing NFT launch type");
-    }
     for (const fields of types.values()) assert.deepEqual(fields.slice(4, 6), ["false", "true"], "a launch type is not open to everyone");
     if (transfers.length) {
         assert.notEqual(owner, deployer, "ownership handoff to deployer");
         const expected = [address(factory.contractAddress), market, address(registry.contractAddress),
             address(exactlyOne("PoolDiscoveryValuation").contractAddress), hook, referrals, vault, swap];
-        if (!coinsOnly) expected.push(address(exactlyOne("KraktDropFactory").contractAddress), address(exactlyOne("KraktNftMarket").contractAddress));
         assert.deepEqual(transfers.map(t => address(t.contractAddress)).sort(), expected.sort(), "incomplete ownership handoff");
         for (const tx of transfers) {
             checkCall(tx, address(tx.contractAddress), transfer);
@@ -415,11 +376,11 @@ export function checkPlan(plan, coinsOnly = false) {
         }
     }
     return {chainId: 57073, transactions: transactions.length, registrations: types.size, ownershipOffers: transfers.length,
-        swapVenues: inkVenues.length, bridges: bridges.length, wrappers: wrappers.length, feePools: inkFeePools.reduce((n, [, pools]) => n + pools.length, 0), vault, conversion, burner, recipients, launches: "open", nfts: coinsOnly ? "absent" : "open"};
+        swapVenues: inkVenues.length, bridges: bridges.length, wrappers: wrappers.length, feePools: inkFeePools.reduce((n, [, pools]) => n + pools.length, 0), vault, conversion, burner, recipients, launches: "open"};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-    const [, , file, mode] = process.argv;
-    if (!file || (mode && mode !== "--coins-only")) throw Error("Expected a dry-run JSON path and optional --coins-only");
-    console.log(checkPlan(JSON.parse(readFileSync(file, "utf8")), mode === "--coins-only"));
+    const [, , file, extra] = process.argv;
+    if (!file || extra) throw Error("Expected one dry-run JSON path");
+    console.log(checkPlan(JSON.parse(readFileSync(file, "utf8"))));
 }

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
-import {checkPlan} from "../script/check-dual-plan.mjs";
+import {checkPlan} from "../script/check-plan.mjs";
 
 import {verifyFiles} from "./verify-build.mjs";
 
@@ -14,8 +14,8 @@ const templates = new Map(Object.entries(JSON.parse(readFileSync(new URL("./depl
 // Constructors where each argument occupies one ABI address word.
 const addressArguments = new Map([
     ["KraktFeeVault", 4], ["KraktFeeProxy", 4], ["KraktReferrals", 1], ["KraktSwap", 6], ["KraktSwapQuoter", 1],
-    ["KraktRouter", 6], ["KraktDropFactory", 4], ["KraktNftMarket", 3], ["KraktFeeConverter", 2], ["KraktBurner", 3],
-    ["KraktTokenDeployer", 6], ["Krakt404Deployer", 8], ["KraktLens", 3], ["KraktProfileLens", 3],
+    ["KraktRouter", 6], ["KraktFeeConverter", 2], ["KraktBurner", 3],
+    ["KraktTokenDeployer", 6], ["KraktLens", 3], ["KraktProfileLens", 3],
 ]);
 function checkCreation(plan) {
     let count = 0;
@@ -32,7 +32,7 @@ function checkCreation(plan) {
             tx.contractName + " creation code does not match reviewed template");
         if (addressArguments.has(tx.contractName)) {
             assert.equal(tx.arguments.length, addressArguments.get(tx.contractName), "wrong argument count for " + tx.contractName);
-            if (["KraktFeeVault", "KraktReferrals", "KraktSwap", "KraktDropFactory", "KraktNftMarket"].includes(tx.contractName)) {
+            if (["KraktFeeVault", "KraktReferrals", "KraktSwap"].includes(tx.contractName)) {
                 assert.equal(tx.arguments[0].toLowerCase(), tx.transaction.from.toLowerCase(), "wrong initial owner for " + tx.contractName);
             }
             const words = tx.arguments.map(a => {
@@ -42,7 +42,7 @@ function checkCreation(plan) {
             assert.equal(input.slice(start + 2 * info.initBytesBeforeArguments).toLowerCase(), words.join(""),
                 tx.contractName + " raw constructor arguments disagree with the plan");
         }
-        if (["KraktCommunityRewards", "KraktProjectModule", "KraktDualProjectModule"].includes(tx.contractName)) {
+        if (["KraktCommunityRewards", "KraktProjectModule"].includes(tx.contractName)) {
             // The first five words bind the market, hook, vault, adapter and social verifier. Fixed-size tool arrays occupy three words.
             const args = input.slice(start + 2 * info.initBytesBeforeArguments).toLowerCase();
             assert.equal(args.length, 64 * (tx.contractName === "KraktCommunityRewards" ? 8 : 10));
@@ -54,13 +54,7 @@ function checkCreation(plan) {
     return count;
 }
 
-const paths = process.argv.slice(2);
-assert(paths.length === 2 && paths[0] !== paths[1], "Supply NFT-inclusive and coin-only unsigned plans, in that order");
-let recipients;
-for (const [index, file] of paths.entries()) {
-    const plan = JSON.parse(readFileSync(file, "utf8"));
-    const result = checkPlan(plan, index === 1);
-    if (recipients) assert.deepEqual(result.recipients, recipients, "fee or ownership roles differ between profiles");
-    recipients = result.recipients;
-    console.log(result, checkCreation(plan), "creation templates matched");
-}
+const [file, extra] = process.argv.slice(2);
+assert(file && !extra, "Supply one unsigned plan");
+const plan = JSON.parse(readFileSync(file, "utf8"));
+console.log(checkPlan(plan), checkCreation(plan), "creation templates matched");

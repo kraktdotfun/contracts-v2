@@ -102,11 +102,7 @@ contract DeployTest is KraktBase {
         Deployment memory fresh = _second(used);
         assertFalse(fresh.factory.launchesPaused());
         assertTrue(fresh.factory.socialLaunchEnabled());
-        assertFalse(fresh.dropFactory.paused());
-        assertTrue(fresh.dropFactory.packsAllowed());
-        bytes32[6] memory ids = [
-            TypeIds.UNIFIED, TypeIds.MEMECOIN, TypeIds.PROJECT, TypeIds.DUAL_NFT, TypeIds.COIN_NFT, TypeIds.KRAKT_404
-        ];
+        bytes32[3] memory ids = [TypeIds.UNIFIED, TypeIds.MEMECOIN, TypeIds.PROJECT];
         for (uint256 i; i < ids.length; ++i) {
             (address module,,,, bool ownerOnly, bool enabled,) = fresh.registry.tokenTypes(ids[i]);
             assertGt(module.code.length, 0);
@@ -358,7 +354,7 @@ contract DeployTest is KraktBase {
         ProtocolConfig memory config = used;
         config.keepOwnership = false;
         Deployment memory other = _second(config);
-        Ownable2Step[10] memory owned = _owned(other);
+        Ownable2Step[8] memory owned = _owned(other);
         for (uint256 i; i < owned.length; ++i) {
             assertEq(owned[i].pendingOwner(), owner);
             assertEq(owned[i].owner(), address(secondDeployer), "nothing moves before the owner accepts");
@@ -368,38 +364,15 @@ contract DeployTest is KraktBase {
         }
     }
 
-    /// @dev The first release has no NFTs: none of their contracts exist, their types are unknown, and the rest is complete.
-    function test_aDeployWithoutNftsLeavesThemOut() public {
-        ProtocolConfig memory config = used;
-        config.nfts = false;
-        config.keepOwnership = false;
-        Deployment memory other = _second(config);
-        assertEq(address(other.nftModule), address(0));
-        assertEq(address(other.dualModule), address(0));
-        assertEq(address(other.module404), address(0));
-        assertEq(address(other.tokens404), address(0));
-        assertEq(address(other.dropFactory), address(0));
-        assertEq(address(other.nftMarket), address(0));
+    /// @dev Simple coins and projects use their own modules, and the third project tool slot stays empty.
+    function test_eachLaunchTypeUsesItsModule() public {
+        Deployment memory other = _second(used);
         assertEq(other.projectTools[2], address(0));
-        bytes32[3] memory without = [TypeIds.DUAL_NFT, TypeIds.COIN_NFT, TypeIds.KRAKT_404];
-        for (uint256 i; i < without.length; ++i) {
-            (address implementation,,,,, bool enabled,) = other.registry.tokenTypes(without[i]);
-            assertEq(implementation, address(0));
-            assertFalse(enabled);
-        }
         (address simple,,,,, bool simpleOn,) = other.registry.tokenTypes(TypeIds.MEMECOIN);
         (address project,,,,, bool projectOn,) = other.registry.tokenTypes(TypeIds.PROJECT);
         assertEq(simple, address(other.marketModule));
         assertEq(project, address(other.projectModule));
         assertTrue(simpleOn && projectOn);
-        Ownable2Step[10] memory owned = _owned(other);
-        uint256 offered;
-        for (uint256 i; i < owned.length; ++i) {
-            if (address(owned[i]) == address(0)) continue;
-            assertEq(owned[i].pendingOwner(), owner);
-            ++offered;
-        }
-        assertEq(offered, 8, "every contract but the two for NFT sales");
     }
 
     function test_tradeFeesRouteToConfiguredVaultBeforeHandover() public {
@@ -411,9 +384,6 @@ contract DeployTest is KraktBase {
         assertEq(other.ledger.treasury(), used.treasury);
         assertEq(other.ledger.attributionSigner(), used.attributionSigner);
         assertEq(other.ledger.buybackWallet(), address(other.burner));
-        assertEq(other.dropFactory.treasury(), address(other.ledger), "the vault divides the drop fees");
-        assertEq(address(other.dropFactory.feeVault()), address(other.ledger));
-        assertEq(address(other.nftMarket.feeVault()), address(other.ledger));
         (uint16 treasuryBps, uint16 referralBps, uint16 creatorBps, uint16 buybackBps) = other.ledger.shares();
         assertEq(treasuryBps, 5_000);
         assertEq(referralBps, 1_000);
@@ -524,8 +494,6 @@ contract DeployTest is KraktBase {
         assertEq(d.takeover.proposerCooldown(), 7 days, "cooldown");
         (bool ok,) = address(d.projectModule).call(abi.encodeWithSignature("takeover()"));
         assertFalse(ok, "no takeover on projects");
-        (ok,) = address(d.nftModule).call(abi.encodeWithSignature("takeover()"));
-        assertFalse(ok, "no takeover on coins with NFTs");
     }
 
     function test_noOmnichainSignerOrRelayedOrdersAreDeployed() public {

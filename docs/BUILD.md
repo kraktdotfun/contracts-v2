@@ -2,7 +2,7 @@
 
 [Back to Krakt V2](../README.md) · [Ink deployments](../deployments/README.md)
 
-For the original Ink release, check out [v2.0.0](https://github.com/kraktdotfun/contracts-v2/tree/v2.0.0). Run the commands below from the repository root. Use the checksums from the same revision as the files you are checking.
+The original deployment inputs, including the exact deployment script, are in [v2.0.0](https://github.com/kraktdotfun/contracts-v2/tree/v2.0.0). This version has the contracts Krakt uses, with the same source and bytecode. Run the commands below from the repository root. Use the checksums from the same revision as the files you are checking.
 
 ## Build
 
@@ -37,7 +37,7 @@ Compiler templates contain placeholders for immutable values. To compare the dep
 Run the local tests after compilation.
 
 ```sh
-node --test script/check-dual-plan.test.mjs
+node --test script/check-plan.test.mjs
 forge test --no-match-path '*fork*'
 ```
 
