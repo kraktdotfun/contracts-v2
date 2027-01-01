@@ -212,8 +212,8 @@
   "src/libraries/TypeIds.sol:TypeIds": {
     "initBytesBeforeArguments": 85,
     "runtimeBytes": 57,
-    "creationTemplateSHA256": "b7db956cd0d672d6675acef3154b7cfaa3116d281747b4fcb71131bc8b1acfbe",
-    "runtimeTemplateSHA256": "063bb3b2d30f8c62bca166852d9d547d20b75d921206df77eb6aca7efa4dd653"
+    "creationTemplateSHA256": "82f535484bd542dba5508f492c21e627d24cd5a5b26ceb3ea483021832d18506",
+    "runtimeTemplateSHA256": "58341f903df1ec8226e3c380ce105e905679cfadecd4095780748bf1429f6479"
   },
   "src/libraries/Types.sol:Types": {
     "initBytesBeforeArguments": 85,
